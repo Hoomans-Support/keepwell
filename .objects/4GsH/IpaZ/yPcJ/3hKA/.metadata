@@ -1,0 +1,15 @@
+﻿{
+  "Name": "Survey Outcome",
+  "Description": "End-of-survey panel that carries the outcome and the path taken as data attributes",
+  "Type": "Element",
+  "TaxonomyType": "None",
+  "Id": "3hKA5YzQRE-EDAx_VI-8MQ",
+  "Reference": "12w9sSGk6EmMoacTI4i42Q/3hKA5YzQRE-EDAx_VI-8MQ",
+  "ParentRef": "12w9sSGk6EmMoacTI4i42Q/yPcJI8mBqESmPvnQ7Mj_Pg",
+  "Created": "2026-10-31T17:05:04.9919123Z",
+  "Updated": "2026-10-31T17:05:04.9919123Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.5.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

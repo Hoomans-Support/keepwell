@@ -1,0 +1,31 @@
+{
+  "survey": "Account Risk Review - account manager questionnaire v2",
+  "submittedAt": "2026-11-18T07:58:13.871Z",
+  "outcome": "COMPLETE",
+  "path": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "S1",
+    "A7"
+  ],
+  "answers": {
+    "H1": 7,
+    "H2": 86,
+    "H3": 0,
+    "H4": 0,
+    "H5": 1,
+    "A1": 2,
+    "A2": 2,
+    "A3": 3,
+    "A4": 3,
+    "A5": 3,
+    "S1": 2,
+    "A7": "One of the two pits is winding down next year, which explains the lower usage."
+  },
+  "account": "ENT-2047",
+  "team": "ACCOUNT MANAGER",
+  "respondent": "Rizky Pratama"
+}

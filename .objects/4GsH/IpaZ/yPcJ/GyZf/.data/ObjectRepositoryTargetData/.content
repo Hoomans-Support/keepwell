@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="-_HTT1RYZUWEog1j15oHYg" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" DesignTimeRectangle="1005, 539, 131, 77" DesignTimeScaleFactor="1.75" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='next' tag='BUTTON' /&gt;" Guid="d4d2f7fe-8bce-4af5-a0fc-ad3bbc76d861" ScopeSelectorArgument="&lt;html app='chrome.exe' title='*Mobile Data Experience Survey - QRE*' url='file:///D:*' idx='*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
+      <TargetAnchorable.Anchors>
+        <scg:List x:TypeArguments="ITarget" Capacity="0" />
+      </TargetAnchorable.Anchors>
+      <imageRef attrName="InformativeScreenshot" originalValue="899548f9af31eb513c55225bc6c12cdf.jpg" xmlns="">0NjyHEcxoQUGeoDOkhiSnfg</imageRef>
+    </TargetAnchorable>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

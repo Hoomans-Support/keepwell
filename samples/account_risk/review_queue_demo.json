@@ -1,0 +1,54 @@
+{
+  "about": "Synthetic review queue for the demo: one item per account on the client list and why it is reviewed, as the Orchestrator queue will hold them (build item 10). The account managers' answers are the saved questionnaire responses in responses/, in the format the questionnaire page downloads. ENT-2048 has none: it is not in Arunika Accounts, so no questionnaire link could be made and the account goes to a person. All companies and people are fictional.",
+  "quarter": "2026-Q4",
+  "items": [
+    {
+      "account": "ENT-2041",
+      "trigger": "Complaint SD-58733"
+    },
+    {
+      "account": "ENT-2042",
+      "trigger": "Quarterly review 2026-Q4"
+    },
+    {
+      "account": "ENT-2043",
+      "trigger": "Quarterly review 2026-Q4"
+    },
+    {
+      "account": "ENT-2044",
+      "trigger": "Quarterly review 2026-Q4"
+    },
+    {
+      "account": "ENT-2045",
+      "trigger": "Quarterly review 2026-Q4"
+    },
+    {
+      "account": "ENT-2046",
+      "trigger": "Quarterly review 2026-Q4"
+    },
+    {
+      "account": "ENT-2047",
+      "trigger": "Quarterly review 2026-Q4"
+    },
+    {
+      "account": "ENT-2048",
+      "trigger": "Quarterly review 2026-Q4"
+    },
+    {
+      "account": "ENT-2049",
+      "trigger": "Quarterly review 2026-Q4"
+    },
+    {
+      "account": "ENT-2050",
+      "trigger": "Quarterly review 2026-Q4"
+    },
+    {
+      "account": "ENT-2051",
+      "trigger": "Quarterly review 2026-Q4"
+    },
+    {
+      "account": "ENT-2052",
+      "trigger": "Quarterly review 2026-Q4"
+    }
+  ]
+}

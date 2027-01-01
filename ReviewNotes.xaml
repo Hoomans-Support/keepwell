@@ -1,0 +1,117 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="ReviewNotes" sap2010:ExpressionActivityEditor.ExpressionActivityEditor="C#" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:local="clr-namespace:research_copilot;assembly=DataService.research_copilot" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:uda="clr-namespace:UiPath.DataService.Activities;assembly=UiPath.DataService.Activities.Core" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_NotesJson" Type="InArgument(x:String)" />
+    <x:Property Name="out_NotesJson" Type="OutArgument(x:String)" />
+  </x:Members>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>UiPath.DataService.Activities</x:String>
+      <x:String>UiPath.DataService.Definition</x:String>
+      <x:String>research_copilot</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.CSharp</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>UiPath.DataService.Activities.Core</AssemblyReference>
+      <AssemblyReference>UiPath.DataService.Definition</AssemblyReference>
+      <AssemblyReference>DataService.research_copilot</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Review board notes (Data Fabric ReviewNote)" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap2010:Annotation.AnnotationText>Reads or adds the review board's notes in the Data Fabric entity ReviewNote with the Data Service activities. Called from code (BoardStore.cs). in_NotesJson empty: returns every note as JSON. in_NotesJson a JSON list of notes: adds them and returns how many were added.</sap2010:Annotation.AnnotationText>
+    <Sequence.Variables>
+      <Variable x:TypeArguments="scg:IList(local:ReviewNote)" Name="notes" />
+      <Variable x:TypeArguments="scg:List(local:ReviewNote)" Name="toAdd" />
+      <Variable x:TypeArguments="scg:IList(local:ReviewNote)" Name="added" />
+    </Sequence.Variables>
+    <If DisplayName="Read the notes, or add new ones?" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Condition>
+        <InArgument x:TypeArguments="x:Boolean">
+          <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">string.IsNullOrWhiteSpace(in_NotesJson)</CSharpValue>
+        </InArgument>
+      </If.Condition>
+      <If.Then>
+        <Sequence DisplayName="Read every note" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <uda:QueryEntityRecords x:TypeArguments="local:ReviewNote" FilterArguments="{x:Null}" FilterValues="{x:Null}" RequiredForReadFieldNames="{x:Null}" RequiredForReadInput="{x:Null}" ScopeValue="{x:Null}" SolutionEntityKey="{x:Null}" SolutionEntityName="{x:Null}" TotalRecords="{x:Null}" ContinueOnError="False" DisplayName="Query ReviewNote records" EntityId="3d78dc56-31e0-f111-91f2-000d3ab0541e" ExpansionDepth="1" sap2010:WorkflowViewState.IdRef="QueryEntityRecords`1_1" QueriedEntityId="00000000-0000-0000-0000-000000000000" Skip="0" SortAscending="True" SortByField="created" TimeoutInMs="30000" Top="1000">
+            <uda:QueryEntityRecords.OutputRecords>
+              <OutArgument x:TypeArguments="scg:IList(local:ReviewNote)">
+                <CSharpReference x:TypeArguments="scg:IList(local:ReviewNote)" sap2010:WorkflowViewState.IdRef="CSharpReference`1_1">notes</CSharpReference>
+              </OutArgument>
+            </uda:QueryEntityRecords.OutputRecords>
+          </uda:QueryEntityRecords>
+          <Assign DisplayName="Return the notes as JSON" sap2010:WorkflowViewState.IdRef="Assign_1">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">
+                <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_2">out_NotesJson</CSharpReference>
+              </OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">
+                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2">JsonConvert.SerializeObject(notes)</CSharpValue>
+              </InArgument>
+            </Assign.Value>
+          </Assign>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Add the new notes" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <Assign DisplayName="Read the notes to add" sap2010:WorkflowViewState.IdRef="Assign_2">
+            <Assign.To>
+              <OutArgument x:TypeArguments="scg:List(local:ReviewNote)">
+                <CSharpReference x:TypeArguments="scg:List(local:ReviewNote)" sap2010:WorkflowViewState.IdRef="CSharpReference`1_3">toAdd</CSharpReference>
+              </OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="scg:List(local:ReviewNote)">
+                <CSharpValue x:TypeArguments="scg:List(local:ReviewNote)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">JsonConvert.DeserializeObject&lt;List&lt;ReviewNote&gt;&gt;(in_NotesJson)</CSharpValue>
+              </InArgument>
+            </Assign.Value>
+          </Assign>
+          <uda:CreateMultipleEntityRecords x:TypeArguments="local:ReviewNote" FailedRecords="{x:Null}" ScopeValue="{x:Null}" SolutionEntityKey="{x:Null}" SolutionEntityName="{x:Null}" ContinueBatchOnFailure="True" ContinueOnError="False" DisplayName="Create ReviewNote records" EntityId="3d78dc56-31e0-f111-91f2-000d3ab0541e" ExpansionDepth="1" sap2010:WorkflowViewState.IdRef="CreateMultipleEntityRecords`1_1" TimeoutInMs="30000">
+            <uda:CreateMultipleEntityRecords.InputRecords>
+              <InArgument x:TypeArguments="scg:ICollection(local:ReviewNote)">
+                <CSharpValue x:TypeArguments="scg:ICollection(local:ReviewNote)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">toAdd</CSharpValue>
+              </InArgument>
+            </uda:CreateMultipleEntityRecords.InputRecords>
+            <uda:CreateMultipleEntityRecords.OutputRecords>
+              <OutArgument x:TypeArguments="scg:IList(local:ReviewNote)">
+                <CSharpReference x:TypeArguments="scg:IList(local:ReviewNote)" sap2010:WorkflowViewState.IdRef="CSharpReference`1_4">added</CSharpReference>
+              </OutArgument>
+            </uda:CreateMultipleEntityRecords.OutputRecords>
+          </uda:CreateMultipleEntityRecords>
+          <Assign DisplayName="Return how many were added" sap2010:WorkflowViewState.IdRef="Assign_3">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">
+                <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_5">out_NotesJson</CSharpReference>
+              </OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">
+                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">(added == null ? 0 : added.Count).ToString()</CSharpValue>
+              </InArgument>
+            </Assign.Value>
+          </Assign>
+        </Sequence>
+      </If.Else>
+    </If>
+  </Sequence>
+</Activity>

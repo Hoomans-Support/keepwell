@@ -1,0 +1,37 @@
+{
+  "survey": "Account Risk Review - account manager questionnaire v2",
+  "submittedAt": "2026-11-18T09:12:04.512Z",
+  "outcome": "COMPLETE",
+  "path": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A8",
+    "A9",
+    "A6",
+    "S2",
+    "A7"
+  ],
+  "answers": {
+    "H1": 1,
+    "H2": 51,
+    "H3": 4,
+    "H4": 1,
+    "H5": 2,
+    "A1": 2,
+    "A2": 1,
+    "A3": 2,
+    "A4": 4,
+    "A5": 1,
+    "A8": 4,
+    "A9": "The refund was quick, but nobody told them the Medan link was down. Their own staff found out from customers.",
+    "A6": 2,
+    "S2": 1,
+    "A7": "Their new CFO is reviewing every telecom contract in December. A competitor has already sent them a quote."
+  },
+  "account": "ENT-2041",
+  "team": "ACCOUNT MANAGER",
+  "respondent": "Dewi Lestari"
+}

@@ -1,0 +1,10 @@
+{
+  "_note": "Stand-in for the researcher review form. In the full build this becomes an Action Center task; the robot reads the same fields.",
+  "approvedBy": "Researcher (demo)",
+  "approved": true,
+  "launchApproved": false,
+  "resolutions": [
+    { "question": "Q9", "kind": "ambiguous-routing", "setRouting": ["END"] },
+    { "question": "Q10", "kind": "unsupported-type", "exclude": true }
+  ]
+}

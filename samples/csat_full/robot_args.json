@@ -1,0 +1,7 @@
+{
+  "qrePath": "samples/csat_full/csat_full_qre.docx",
+  "approvalPath": "samples/csat_full/approval.json",
+  "expectedPath": "samples/csat_full/expected_behaviour.json",
+  "surveyPath": "output/csat_full/survey.html",
+  "outputDir": "output/csat_full"
+}

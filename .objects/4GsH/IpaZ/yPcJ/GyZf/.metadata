@@ -1,0 +1,15 @@
+﻿{
+  "Name": "Next Button",
+  "Description": "Button that submits the current answer and moves to the next question",
+  "Type": "Element",
+  "TaxonomyType": "Button",
+  "Id": "GyZfu9w6QkmD9-jpxOOE6A",
+  "Reference": "12w9sSGk6EmMoacTI4i42Q/GyZfu9w6QkmD9-jpxOOE6A",
+  "ParentRef": "12w9sSGk6EmMoacTI4i42Q/yPcJI8mBqESmPvnQ7Mj_Pg",
+  "Created": "2026-10-31T16:50:51.3288696Z",
+  "Updated": "2026-10-31T16:50:51.3288696Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.5.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

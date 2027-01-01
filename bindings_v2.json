@@ -1,0 +1,24 @@
+{
+  "version": "2.0",
+  "resources": [
+    {
+      "activityDisplayName": "Content Generation: draft the follow-up plan",
+      "activityId": "ConnectorActivity_1",
+      "resource": "Connection",
+      "key": "3e436c1f-4ced-4bdf-9029-b3334421d74a",
+      "id": "Connection3e436c1f-4ced-4bdf-9029-b3334421d74a3e436c1f-4ced-4bdf-9029-b3334421d74aFalse",
+      "value": {
+        "ConnectionId": {
+          "defaultValue": "3e436c1f-4ced-4bdf-9029-b3334421d74a",
+          "isExpression": false
+        }
+      },
+      "metadata": {
+        "UseConnectionService": "true",
+        "BindingsVersion": "2.2",
+        "Connector": "uipath-uipath-airdk",
+        "ActivityName": "Content Generation: draft the follow-up plan"
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# Tool folders and run output stay on the PC
+.local/
+.tmh/
+.codedworkflows/
+output/
+# Old draft of the README
+~README.md
+# Never commit
+.env*
+*.key
+*.pem
+*.nupkg
+# Internal notes, kept on the PC only
+docs/
+LIVE_DEMO.md

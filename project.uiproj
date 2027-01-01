@@ -1,0 +1,6 @@
+{
+  "Name": "research-copilot",
+  "ProjectType": "Process",
+  "Description": "Research Production Copilot: QRE to tested survey with human approval gates",
+  "MainFile": "Main.xaml"
+}

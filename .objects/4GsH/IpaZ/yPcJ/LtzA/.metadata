@@ -1,0 +1,15 @@
+﻿{
+  "Name": "Answer Text Input",
+  "Description": "Text box for a numeric or text answer to the current question",
+  "Type": "Element",
+  "TaxonomyType": "Input",
+  "Id": "LtzAg0c8pUyKFUXdTmHHrQ",
+  "Reference": "12w9sSGk6EmMoacTI4i42Q/LtzAg0c8pUyKFUXdTmHHrQ",
+  "ParentRef": "12w9sSGk6EmMoacTI4i42Q/yPcJI8mBqESmPvnQ7Mj_Pg",
+  "Created": "2026-10-31T16:50:51.2115604Z",
+  "Updated": "2026-10-31T16:50:51.2115604Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.5.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

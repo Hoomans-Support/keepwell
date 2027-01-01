@@ -1,0 +1,26 @@
+{
+  "survey": "Account Risk Review - account manager questionnaire v2",
+  "submittedAt": "2026-11-19T16:03:58.260Z",
+  "outcome": "COMPLETE",
+  "path": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A7"
+  ],
+  "answers": {
+    "H1": 10,
+    "H2": 268,
+    "H3": 0,
+    "H4": 0,
+    "H5": 2,
+    "A1": 1,
+    "A2": 2,
+    "A3": 1,
+    "A4": 5
+  },
+  "account": "ENT-2052",
+  "team": "ACCOUNT MANAGER",
+  "respondent": "Rizky Pratama"
+}

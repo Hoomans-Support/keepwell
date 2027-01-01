@@ -1,0 +1,51 @@
+{
+  "_note": "Hand-authored from sample_qre.docx, independent of the parser. This is the ground truth the generated survey is tested against.",
+  "qre": "sample_qre.docx",
+  "supportedTypes": ["NUMERIC", "SINGLE", "MULTI", "OPEN"],
+  "expectedParserFlags": [
+    { "question": "Q9", "kind": "ambiguous-routing", "text": "ASK Q10 where appropriate" },
+    { "question": "Q10", "kind": "unsupported-type", "text": "GRID" }
+  ],
+  "researcherResolutions": [
+    { "question": "Q9", "resolution": "END after Q9 (Q10 is out of scope for this build)" },
+    { "question": "Q10", "resolution": "excluded: unsupported question type" }
+  ],
+  "routeCases": [
+    { "id": "R1", "name": "Under 18 screened out",
+      "answers": { "Q1": 17 },
+      "expectedPath": ["Q1"], "expectedOutcome": "TERMINATE" },
+    { "id": "R2", "name": "No data plan screened out",
+      "answers": { "Q1": 30, "Q2": 2 },
+      "expectedPath": ["Q1", "Q2"], "expectedOutcome": "TERMINATE" },
+    { "id": "R3", "name": "Dissatisfied respondent sees problems question",
+      "answers": { "Q1": 30, "Q2": 1, "Q3": 1, "Q4": 2, "Q5": [1, 2], "Q6": 4, "Q7": 100000, "Q8": "Often slow", "Q9": 1 },
+      "expectedPath": ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q8", "Q9"], "expectedOutcome": "COMPLETE" },
+    { "id": "R4", "name": "Very dissatisfied also sees problems question",
+      "answers": { "Q1": 25, "Q2": 1, "Q3": 2, "Q4": 1, "Q5": [3], "Q6": 1, "Q7": 50000, "Q9": 2 },
+      "expectedPath": ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q8", "Q9"], "expectedOutcome": "COMPLETE" },
+    { "id": "R5", "name": "Satisfied respondent skips problems question",
+      "answers": { "Q1": 40, "Q2": 1, "Q3": 1, "Q4": 4, "Q6": 9, "Q7": 150000, "Q9": 1 },
+      "expectedPath": ["Q1", "Q2", "Q3", "Q4", "Q6", "Q7", "Q8", "Q9"], "expectedOutcome": "COMPLETE" },
+    { "id": "R6", "name": "Neutral respondent skips problems question",
+      "answers": { "Q1": 22, "Q2": 1, "Q3": 3, "Q4": 3, "Q6": 6, "Q7": 80000, "Q9": 2 },
+      "expectedPath": ["Q1", "Q2", "Q3", "Q4", "Q6", "Q7", "Q8", "Q9"], "expectedOutcome": "COMPLETE" }
+  ],
+  "validationCases": [
+    { "id": "V1", "question": "Q1", "value": 5, "valid": false, "reason": "below 10" },
+    { "id": "V2", "question": "Q1", "value": 100, "valid": false, "reason": "above 99" },
+    { "id": "V3", "question": "Q1", "value": 30, "valid": true },
+    { "id": "V4", "question": "Q3", "value": null, "valid": false, "reason": "required" },
+    { "id": "V5", "question": "Q5", "value": [], "valid": false, "reason": "at least 1 selection" },
+    { "id": "V6", "question": "Q7", "value": -1, "valid": false, "reason": "below 0" },
+    { "id": "V7", "question": "Q7", "value": 1000001, "valid": false, "reason": "above 1000000" },
+    { "id": "V8", "question": "Q8", "value": null, "valid": true, "reason": "optional" },
+    { "id": "V9", "question": "Q8", "valid": false, "reason": "201 characters", "valueLength": 201 }
+  ],
+  "seededDefect": {
+    "id": "D1",
+    "description": "Q4 routes satisfied respondents (4 or 5) to Q7 instead of Q6, so Q6 is silently skipped",
+    "mutation": { "question": "Q4", "rule": "ELSE", "wrongTarget": "Q7", "correctTarget": "Q6" },
+    "expectedToFail": ["R5", "R6"],
+    "expectedToStillPass": ["R1", "R2", "R3", "R4"]
+  }
+}

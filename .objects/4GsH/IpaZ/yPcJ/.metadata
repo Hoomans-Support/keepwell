@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Survey Page",
+  "Description": "Single page survey, shows one question at a time and an outcome screen at the end",
+  "Type": "Screen",
+  "Id": "yPcJI8mBqESmPvnQ7Mj_Pg",
+  "Reference": "12w9sSGk6EmMoacTI4i42Q/yPcJI8mBqESmPvnQ7Mj_Pg",
+  "ParentRef": "12w9sSGk6EmMoacTI4i42Q/IpaZEJIMZ0-JjkRXFfFZpA",
+  "Created": "2026-10-31T16:50:04.6166629Z",
+  "Updated": "2026-10-31T16:50:04.6166629Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.5.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

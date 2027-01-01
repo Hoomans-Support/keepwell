@@ -1,0 +1,15 @@
+﻿{
+  "Name": "Current Question",
+  "Description": "Panel of the question currently shown, its data-qid attribute holds the question id",
+  "Type": "Element",
+  "TaxonomyType": "None",
+  "Id": "ESp9RJPIDUCNnCeUlPnw2A",
+  "Reference": "12w9sSGk6EmMoacTI4i42Q/ESp9RJPIDUCNnCeUlPnw2A",
+  "ParentRef": "12w9sSGk6EmMoacTI4i42Q/yPcJI8mBqESmPvnQ7Mj_Pg",
+  "Created": "2026-10-31T17:24:13.8859973Z",
+  "Updated": "2026-10-31T17:24:13.8859973Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.5.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

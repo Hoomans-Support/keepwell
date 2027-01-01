@@ -1,0 +1,32 @@
+{
+  "survey": "Account Risk Review - account manager questionnaire v2",
+  "submittedAt": "2026-11-19T14:27:15.230Z",
+  "outcome": "COMPLETE",
+  "path": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A8",
+    "A9",
+    "A6",
+    "A7"
+  ],
+  "answers": {
+    "H1": 5,
+    "H2": 146,
+    "H3": 3,
+    "H4": 0,
+    "H5": 2,
+    "A1": 2,
+    "A2": 1,
+    "A3": 2,
+    "A4": 4,
+    "A8": 5,
+    "A9": "The outage was fixed the next day, but the clinics could not take bookings, and patients went elsewhere.",
+    "A6": 1
+  },
+  "account": "ENT-2045",
+  "team": "ACCOUNT MANAGER",
+  "respondent": "Sari Wulandari"
+}

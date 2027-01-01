@@ -1,0 +1,15 @@
+﻿{
+  "Name": "Single Choice Option",
+  "Description": "Radio button for one answer option of a single-choice question, chosen by question id and option number",
+  "Type": "Element",
+  "TaxonomyType": "RadioButton",
+  "Id": "aAIspoVqN0-Oq3tJsAf1_g",
+  "Reference": "12w9sSGk6EmMoacTI4i42Q/aAIspoVqN0-Oq3tJsAf1_g",
+  "ParentRef": "12w9sSGk6EmMoacTI4i42Q/yPcJI8mBqESmPvnQ7Mj_Pg",
+  "Created": "2026-10-31T16:56:32.2702681Z",
+  "Updated": "2026-10-31T16:56:32.2702681Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.5.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

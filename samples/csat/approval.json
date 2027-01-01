@@ -1,0 +1,32 @@
+{
+  "_note": "Stand-in for the researcher review form (CSAT sample).",
+  "approvedBy": "Researcher (demo)",
+  "approved": true,
+  "launchApproved": false,
+  "resolutions": [
+    {
+      "question": "Q3",
+      "kind": "unrecognised-validation",
+      "setValidation": "whole number between 0 and 2000000"
+    },
+    {
+      "question": "Q14",
+      "kind": "ambiguous-routing",
+      "setRouting": [
+        "GO TO Q15"
+      ]
+    },
+    {
+      "question": "Q28",
+      "kind": "ambiguous-routing",
+      "setRouting": [
+        "END"
+      ]
+    },
+    {
+      "question": "Q29",
+      "kind": "unsupported-type",
+      "exclude": true
+    }
+  ]
+}

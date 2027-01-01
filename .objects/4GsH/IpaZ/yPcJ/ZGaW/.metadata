@@ -1,0 +1,15 @@
+﻿{
+  "Name": "Multi Choice Option",
+  "Description": "Checkbox for one answer option of a select-all question, chosen by question id and option number",
+  "Type": "Element",
+  "TaxonomyType": "Checkbox",
+  "Id": "ZGaWsTZcxk66w2KXr8K9eA",
+  "Reference": "12w9sSGk6EmMoacTI4i42Q/ZGaWsTZcxk66w2KXr8K9eA",
+  "ParentRef": "12w9sSGk6EmMoacTI4i42Q/yPcJI8mBqESmPvnQ7Mj_Pg",
+  "Created": "2026-10-31T17:01:10.1161553Z",
+  "Updated": "2026-10-31T17:01:10.1161553Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.5.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

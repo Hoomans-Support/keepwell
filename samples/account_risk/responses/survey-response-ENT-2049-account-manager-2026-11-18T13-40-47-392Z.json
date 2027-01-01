@@ -1,0 +1,35 @@
+{
+  "survey": "Account Risk Review - account manager questionnaire v2",
+  "submittedAt": "2026-11-18T13:40:47.392Z",
+  "outcome": "COMPLETE",
+  "path": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A8",
+    "A9",
+    "A6",
+    "S2",
+    "A7"
+  ],
+  "answers": {
+    "H1": 9,
+    "H2": 222,
+    "H3": 5,
+    "H4": 3,
+    "H5": 1,
+    "A1": 3,
+    "A2": 1,
+    "A3": 2,
+    "A4": 3,
+    "A8": 5,
+    "A9": "Their CTO says two outages in one quarter is unacceptable for a payments company, and the SLA credit still hasn't been applied.",
+    "A6": 3,
+    "S2": 1,
+    "A7": "Procurement has asked another provider for a proposal for the data centre link."
+  },
+  "account": "ENT-2049",
+  "team": "ACCOUNT MANAGER",
+  "respondent": "Bima Saputra"
+}

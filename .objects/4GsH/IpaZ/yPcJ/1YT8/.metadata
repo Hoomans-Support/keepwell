@@ -1,0 +1,15 @@
+﻿{
+  "Name": "Long Text Input",
+  "Description": "Multi-line text area for a free-text answer, identified by question id",
+  "Type": "Element",
+  "TaxonomyType": "Input",
+  "Id": "1YT8K-pDGEaEha_dJZG15Q",
+  "Reference": "12w9sSGk6EmMoacTI4i42Q/1YT8K-pDGEaEha_dJZG15Q",
+  "ParentRef": "12w9sSGk6EmMoacTI4i42Q/yPcJI8mBqESmPvnQ7Mj_Pg",
+  "Created": "2026-10-31T17:03:29.6156721Z",
+  "Updated": "2026-10-31T17:03:29.6156721Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.5.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

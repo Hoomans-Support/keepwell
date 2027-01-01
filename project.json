@@ -1,0 +1,454 @@
+{
+  "name": "research-copilot",
+  "projectId": "caddf7a7-3724-4a99-8bc0-7a7c38fb97fc",
+  "description": "Research Production Copilot: QRE to tested survey with human approval gates",
+  "main": "Main.xaml",
+  "dependencies": {
+    "UiPath.DataService.Activities": "[26.10.1]",
+    "UiPath.Excel.Activities": "[3.6.1]",
+    "UiPath.FormActivityLibrary": "2.0.8",
+    "UiPath.FormActivityLibrary.Contracts": "2.0.8",
+    "UiPath.GSuite.Activities": "[3.12.10]",
+    "UiPath.Mail.Activities": "[2.12.10]",
+    "UiPath.Persistence.Activities": "1.13.0",
+    "UiPath.System.Activities": "[26.8.2]",
+    "UiPath.Testing.Activities": "[25.10.3]",
+    "UiPath.UIAutomation.Activities": "[26.10.5]",
+    "UiPath.PDF.Activities": "3.25.3",
+    "UiPath.IntegrationService.Activities": "1.36.0"
+  },
+  "webServices": [],
+  "entitiesStores": [
+    {
+      "serviceDocument": ".entities/EntitiesStore.json",
+      "namespace": "research_copilot"
+    }
+  ],
+  "schemaVersion": "4.1",
+  "studioVersion": "26.0.204.0",
+  "projectVersion": "1.0.0",
+  "runtimeOptions": {
+    "autoDispose": false,
+    "netFrameworkLazyLoading": false,
+    "isPausable": false,
+    "isAttended": false,
+    "requiresUserInteraction": true,
+    "supportsPersistence": true,
+    "workflowSerialization": "NewtonsoftJson",
+    "excludedLoggedData": [
+      "Private:*",
+      "*password*"
+    ],
+    "executionType": "Workflow",
+    "readyForPiP": false,
+    "startsInPiP": false,
+    "mustRestoreAllDependencies": true,
+    "pipType": "ChildSession"
+  },
+  "designOptions": {
+    "projectProfile": "Developement",
+    "outputType": "Process",
+    "libraryOptions": {
+      "privateWorkflows": []
+    },
+    "processOptions": {
+      "ignoredFiles": []
+    },
+    "fileInfoCollection": [
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6b1f3a52-7c1e-4d2a-9a51-0e4b6d1c2a01",
+        "testCaseType": "TestCase",
+        "fileName": "TestParserFlagsAmbiguities.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6b1f3a52-7c1e-4d2a-9a51-0e4b6d1c2a02",
+        "testCaseType": "TestCase",
+        "fileName": "TestReviewGateBlocks.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6b1f3a52-7c1e-4d2a-9a51-0e4b6d1c2a03",
+        "testCaseType": "TestCase",
+        "fileName": "TestApprovedSpecPassesAllCases.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6b1f3a52-7c1e-4d2a-9a51-0e4b6d1c2a04",
+        "testCaseType": "TestCase",
+        "fileName": "TestSeededDefectDetected.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6b1f3a52-7c1e-4d2a-9a51-0e4b6d1c2a05",
+        "testCaseType": "TestCase",
+        "fileName": "TestSurveyGeneratedFromSpec.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6b1f3a52-7c1e-4d2a-9a51-0e4b6d1c2a06",
+        "testCaseType": "TestCase",
+        "fileName": "TestNpsScoreIsCorrect.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6b1f3a52-7c1e-4d2a-9a51-0e4b6d1c2a07",
+        "testCaseType": "TestCase",
+        "fileName": "TestFunnelDropOffAtEveryGate.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6b1f3a52-7c1e-4d2a-9a51-0e4b6d1c2a08",
+        "testCaseType": "TestCase",
+        "fileName": "TestPlaybookPassesTestAccounts.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6b1f3a52-7c1e-4d2a-9a51-0e4b6d1c2a09",
+        "testCaseType": "TestCase",
+        "fileName": "TestEveryTierReachable.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6b1f3a52-7c1e-4d2a-9a51-0e4b6d1c2a10",
+        "testCaseType": "TestCase",
+        "fileName": "TestContractEndingNeverSkipped.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6b1f3a52-7c1e-4d2a-9a51-0e4b6d1c2a21",
+        "testCaseType": "TestCase",
+        "fileName": "TestChecklistAndDiscussionPoints.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6b1f3a52-7c1e-4d2a-9a51-0e4b6d1c2a12",
+        "testCaseType": "TestCase",
+        "fileName": "TestPlantedPlaybookErrorCaught.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6b1f3a52-7c1e-4d2a-9a51-0e4b6d1c2a13",
+        "testCaseType": "TestCase",
+        "fileName": "TestPlaybookProblemsFlagged.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6b1f3a52-7c1e-4d2a-9a51-0e4b6d1c2a14",
+        "testCaseType": "TestCase",
+        "fileName": "TestTeamsAndRobotFills.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6b1f3a52-7c1e-4d2a-9a51-0e4b6d1c2a15",
+        "testCaseType": "TestCase",
+        "fileName": "TestAccountReviewQuestionnaire.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6b1f3a52-7c1e-4d2a-9a51-0e4b6d1c2a16",
+        "testCaseType": "TestCase",
+        "fileName": "TestAccountManagerLink.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6b1f3a52-7c1e-4d2a-9a51-0e4b6d1c2a17",
+        "testCaseType": "TestCase",
+        "fileName": "TestPlaybookInsights.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6b1f3a52-7c1e-4d2a-9a51-0e4b6d1c2a18",
+        "testCaseType": "TestCase",
+        "fileName": "TestReviewHistoryCompared.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6b1f3a52-7c1e-4d2a-9a51-0e4b6d1c2a19",
+        "testCaseType": "TestCase",
+        "fileName": "TestComplaintTriggersReview.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6b1f3a52-7c1e-4d2a-9a51-0e4b6d1c2a20",
+        "testCaseType": "TestCase",
+        "fileName": "TestPlaybookFlowchart.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6b1f3a52-7c1e-4d2a-9a51-0e4b6d1c2a22",
+        "testCaseType": "TestCase",
+        "fileName": "TestReviewRegisterRecord.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6b1f3a52-7c1e-4d2a-9a51-0e4b6d1c2a23",
+        "testCaseType": "TestCase",
+        "fileName": "TestPlaybookRanges.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6b1f3a52-7c1e-4d2a-9a51-0e4b6d1c2a24",
+        "testCaseType": "TestCase",
+        "fileName": "TestAccountBrief.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6b1f3a52-7c1e-4d2a-9a51-0e4b6d1c2a25",
+        "testCaseType": "TestCase",
+        "fileName": "TestReviewAnswersMapped.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6b1f3a52-7c1e-4d2a-9a51-0e4b6d1c2a26",
+        "testCaseType": "TestCase",
+        "fileName": "TestReviewWorkbook.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6b1f3a52-7c1e-4d2a-9a51-0e4b6d1c2a27",
+        "testCaseType": "TestCase",
+        "fileName": "TestCrmWriteBack.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6b1f3a52-7c1e-4d2a-9a51-0e4b6d1c2a28",
+        "testCaseType": "TestCase",
+        "fileName": "TestComplaintWatch.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6b1f3a52-7c1e-4d2a-9a51-0e4b6d1c2a29",
+        "testCaseType": "TestCase",
+        "fileName": "TestMockPagesInBrowser.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6b1f3a52-7c1e-4d2a-9a51-0e4b6d1c2a30",
+        "testCaseType": "TestCase",
+        "fileName": "TestScreenReading.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "a36c63e8-9e59-4624-9285-83f6b4627d63",
+        "testCaseType": "TestCase",
+        "fileName": "TestAnnualReportSignals.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6b1f3a52-7c1e-4d2a-9a51-0e4b6d1c2a31",
+        "testCaseType": "TestCase",
+        "fileName": "TestCallSlots.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6b1f3a52-7c1e-4d2a-9a51-0e4b6d1c2a32",
+        "testCaseType": "TestCase",
+        "fileName": "TestReviewBoard.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6b1f3a52-7c1e-4d2a-9a51-0e4b6d1c2a33",
+        "testCaseType": "TestCase",
+        "fileName": "TestNothingYetFollowUp.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6b1f3a52-7c1e-4d2a-9a51-0e4b6d1c2a34",
+        "testCaseType": "TestCase",
+        "fileName": "TestDashboard.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "ec89dd91-b2a3-4860-b7ba-821bd755af47",
+        "testCaseType": "TestCase",
+        "fileName": "TestReviewDigest.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "951489ac-b8a2-47c0-a1c8-bca2bf38a0e0",
+        "testCaseType": "TestCase",
+        "fileName": "TestOutcomeForm.cs"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "28aeeaca-d00a-44d6-a984-0d4f71d519a5",
+        "testCaseType": "TestCase",
+        "fileName": "TestNotesDraft.cs"
+      }
+    ],
+    "saveToCloud": false
+  },
+  "expressionLanguage": "CSharp",
+  "entryPoints": [
+    {
+      "filePath": "Main.xaml",
+      "uniqueId": "499f0f19-1af9-41cd-a33c-1c5cf92c8bf0",
+      "input": [],
+      "output": []
+    },
+    {
+      "filePath": "RunPipeline.cs",
+      "uniqueId": "3d8e2b7a-5f40-4c19-8b6e-2a9c1f7d4e10",
+      "input": [
+        {
+          "name": "qrePath",
+          "type": "System.String",
+          "required": false,
+          "hasDefault": false
+        },
+        {
+          "name": "expectedPath",
+          "type": "System.String",
+          "required": false,
+          "hasDefault": false
+        },
+        {
+          "name": "approvalPath",
+          "type": "System.String",
+          "required": false,
+          "hasDefault": false
+        },
+        {
+          "name": "outputDir",
+          "type": "System.String",
+          "required": false,
+          "hasDefault": false
+        }
+      ],
+      "output": [
+        {
+          "name": "Output",
+          "type": "System.String"
+        }
+      ]
+    },
+    {
+      "filePath": "ProcessAccountReview.xaml",
+      "uniqueId": "8a3f6c21-4d7e-4b9a-9e12-5c0d7f3b2a41",
+      "input": [
+        {
+          "name": "in_DryRun",
+          "type": "System.Boolean",
+          "required": false,
+          "hasDefault": false
+        },
+        {
+          "name": "in_ChaseAfterMinutes",
+          "type": "System.Int32",
+          "required": false,
+          "hasDefault": false
+        },
+        {
+          "name": "in_ResponsesDir",
+          "type": "System.String",
+          "required": false,
+          "hasDefault": false
+        }
+      ],
+      "output": []
+    },
+    {
+      "filePath": "RunQuarterlyReview.cs",
+      "uniqueId": "b5e1d7a3-2c4f-4f8e-a6b9-7d3c1e0f9a52",
+      "input": [
+        {
+          "name": "readScreens",
+          "type": "System.Boolean",
+          "required": false,
+          "hasDefault": true
+        },
+        {
+          "name": "toQueue",
+          "type": "System.Boolean",
+          "required": false,
+          "hasDefault": true
+        },
+        {
+          "name": "openWhenDone",
+          "type": "System.Boolean",
+          "required": false,
+          "hasDefault": true
+        }
+      ],
+      "output": [
+        {
+          "name": "Output",
+          "type": "System.String"
+        }
+      ]
+    },
+    {
+      "filePath": "DiagScreenSpeed.cs",
+      "uniqueId": "e7f9a1b3-5c6d-4e8f-a012-3b4c5d6e7f85",
+      "input": [
+        {
+          "name": "where",
+          "type": "System.String",
+          "required": false,
+          "hasDefault": true
+        },
+        {
+          "name": "rounds",
+          "type": "System.Int32",
+          "required": false,
+          "hasDefault": true
+        }
+      ],
+      "output": [
+        {
+          "name": "Output",
+          "type": "System.String"
+        }
+      ]
+    },
+    {
+      "filePath": "RunDashboard.cs",
+      "uniqueId": "d4e6f8a1-3b5c-4d7e-9f20-1a3c5e7b9d74",
+      "input": [
+        {
+          "name": "openWhenDone",
+          "type": "System.Boolean",
+          "required": false,
+          "hasDefault": true
+        }
+      ],
+      "output": [
+        {
+          "name": "Output",
+          "type": "System.String"
+        }
+      ]
+    },
+    {
+      "filePath": "RunComplaintWatch.cs",
+      "uniqueId": "c9d2e4f6-8a1b-4c3d-b5e7-2f6a9c0d1e63",
+      "input": [
+        {
+          "name": "watchMinutes",
+          "type": "System.Int32",
+          "required": false,
+          "hasDefault": true
+        },
+        {
+          "name": "toQueue",
+          "type": "System.Boolean",
+          "required": false,
+          "hasDefault": true
+        }
+      ],
+      "output": [
+        {
+          "name": "Output",
+          "type": "System.String"
+        }
+      ]
+    }
+  ],
+  "isTemplate": false,
+  "templateProjectData": {},
+  "publishData": {},
+  "targetFramework": "Windows",
+  "dotNetVersion": "net10.0"
+}

@@ -1,0 +1,38 @@
+{
+  "_note": "Hand-authored from teams_qre.docx, independent of the parser. H1-H3 are filled in by the robot from the Sales CRM and the Service Desk before anything is sent; routing treats them like answers. Section B is answered by the account manager, section C by the technical team; neither branches on the other's answers. teams_qre_planted_errors.docx has three planted mistakes, listed under plantedErrors.",
+  "qre": "teams_qre.docx",
+  "expectedParserFlags": [],
+  "routeCases": [
+    { "id": "T1", "name": "Contract ending and 3+ complaints: renewal and complaint questions, then the technical section",
+      "answers": { "H1": 1, "H2": 45, "H3": 4, "A1": 1, "A2": 2, "A3": 2, "T1": 1, "T2": 2 },
+      "expectedPath": ["H1", "H2", "H3", "A1", "A2", "A3", "T1", "T2"], "expectedOutcome": "COMPLETE" },
+    { "id": "T2", "name": "Contract far off, no complaints: straight from A1 to the technical section",
+      "answers": { "H1": 2, "H2": 400, "H3": 0, "A1": 2, "T1": 2 },
+      "expectedPath": ["H1", "H2", "H3", "A1", "T1"], "expectedOutcome": "COMPLETE" },
+    { "id": "T3", "name": "Complaints only: skips the renewal question",
+      "answers": { "H1": 1, "H2": 200, "H3": 3, "A1": 1, "A3": 1, "T1": 2 },
+      "expectedPath": ["H1", "H2", "H3", "A1", "A3", "T1"], "expectedOutcome": "COMPLETE" },
+    { "id": "T4", "name": "Both on the line: 90 days left is not under 90, 2 complaints is under 3",
+      "answers": { "H1": 1, "H2": 90, "H3": 2, "A1": 3, "T1": 2 },
+      "expectedPath": ["H1", "H2", "H3", "A1", "T1"], "expectedOutcome": "COMPLETE" },
+    { "id": "T5", "name": "Contract ending, no complaints: renewal question only",
+      "answers": { "H1": 2, "H2": 89, "H3": 0, "A1": 1, "A2": 3, "T1": 2 },
+      "expectedPath": ["H1", "H2", "H3", "A1", "A2", "T1"], "expectedOutcome": "COMPLETE" },
+    { "id": "T6", "name": "The robot could not read the contract date: stops at H2 instead of guessing",
+      "answers": { "H1": 1, "H3": 0, "A1": 1, "T1": 2 },
+      "expectedPath": ["H1", "H2"], "expectedOutcome": "INVALID" }
+  ],
+  "validationCases": [
+    { "id": "TV1", "question": "H2", "value": 45, "valid": true },
+    { "id": "TV2", "question": "H2", "value": -1, "valid": false },
+    { "id": "TV3", "question": "H1", "value": 3, "valid": false }
+  ],
+  "plantedErrors": {
+    "qre": "teams_qre_planted_errors.docx",
+    "expectedParserFlags": [
+      { "question": "H4", "kind": "unsupported-robot-fill", "why": "the robot cannot fill free text" },
+      { "question": "T1", "kind": "cross-team-condition", "why": "a technical question branches on the account manager's A2" },
+      { "question": "W1", "kind": "missing-team", "why": "section D names no team, so nobody would be sent W1" }
+    ]
+  }
+}

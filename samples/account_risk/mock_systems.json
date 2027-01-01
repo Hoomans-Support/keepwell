@@ -1,0 +1,532 @@
+{
+  "about": "Synthetic data behind the two mock systems (Arunika Accounts, Arunika Tickets). The robot never reads this file; it reads the generated pages on screen. All companies and people are fictional.",
+  "asOf": "2026-11-20",
+  "flakyAccounts": [
+    "ENT-2049"
+  ],
+  "crm": [
+    {
+      "accountId": "ENT-2041",
+      "company": "PT Pelita Niaga Digital",
+      "segment": "E-commerce",
+      "products": "Dedicated Internet 500 Mbps; SD-WAN 8 sites",
+      "monthlyBillingIdr": 186000000,
+      "contractStart": "2024-01-11",
+      "contractEnd": "2027-01-10",
+      "contractStatus": "Active",
+      "accountManager": "Dewi Lestari"
+    },
+    {
+      "accountId": "ENT-2042",
+      "company": "PT Tirta Kencana Beverages",
+      "segment": "Manufacturing",
+      "products": "Corporate mobile 420 lines; IoT fleet tracking",
+      "monthlyBillingIdr": 142500000,
+      "contractStart": "2025-10-01",
+      "contractEnd": "2027-09-30",
+      "contractStatus": "Active",
+      "accountManager": "Sari Wulandari"
+    },
+    {
+      "accountId": "ENT-2043",
+      "company": "PT Garuda Prima Logistics",
+      "segment": "Logistics",
+      "products": "SD-WAN 22 sites; Corporate mobile 310 lines",
+      "monthlyBillingIdr": 268000000,
+      "contractStart": "2023-12-06",
+      "contractEnd": "2026-12-05",
+      "contractStatus": "Active",
+      "accountManager": "Rizky Pratama"
+    },
+    {
+      "accountId": "ENT-2044",
+      "company": "PT Sinar Bahari Shipping",
+      "segment": "Maritime",
+      "products": "Dedicated Internet 200 Mbps; Satellite backup 4 vessels",
+      "monthlyBillingIdr": 97000000,
+      "contractStart": "2023-11-02",
+      "contractEnd": "2026-11-01",
+      "contractStatus": "Expired - month-to-month",
+      "accountManager": "Dewi Lestari"
+    },
+    {
+      "accountId": "ENT-2045",
+      "company": "PT Cendana Health Clinics",
+      "segment": "Healthcare",
+      "products": "Managed Wi-Fi 35 clinics; Corporate mobile 160 lines",
+      "monthlyBillingIdr": 121000000,
+      "contractStart": "2025-04-16",
+      "contractEnd": "2027-04-15",
+      "contractStatus": "Active",
+      "accountManager": "Sari Wulandari"
+    },
+    {
+      "accountId": "ENT-2046",
+      "company": "PT Mutiara Retail Nusantara",
+      "segment": "Retail",
+      "products": "SD-WAN 140 stores; Managed Wi-Fi 140 stores",
+      "monthlyBillingIdr": 412000000,
+      "contractStart": "2025-03-01",
+      "contractEnd": "2028-02-28",
+      "contractStatus": "Active",
+      "accountManager": "Bima Saputra"
+    },
+    {
+      "accountId": "ENT-2047",
+      "company": "PT Bumi Raya Mining",
+      "segment": "Mining",
+      "products": "Private LTE 2 sites; Satellite backhaul",
+      "monthlyBillingIdr": 355000000,
+      "contractStart": "2024-02-15",
+      "contractEnd": "2027-02-14",
+      "contractStatus": "Active",
+      "accountManager": "Rizky Pratama"
+    },
+    {
+      "accountId": "ENT-2049",
+      "company": "PT Delta Fintech Indonesia",
+      "segment": "Financial services",
+      "products": "Data centre cross-connect; Dedicated Internet 1 Gbps",
+      "monthlyBillingIdr": 228000000,
+      "contractStart": "2025-07-01",
+      "contractEnd": "2027-06-30",
+      "contractStatus": "Active",
+      "accountManager": "Bima Saputra"
+    },
+    {
+      "accountId": "ENT-2050",
+      "company": "PT Harmoni Property",
+      "segment": "Real estate",
+      "products": "Metro Ethernet 40 sites; Corporate mobile 300 lines",
+      "monthlyBillingIdr": 64000000,
+      "contractStart": "2025-01-01",
+      "contractEnd": "2027-12-31",
+      "contractStatus": "Active",
+      "accountManager": "Sari Wulandari"
+    },
+    {
+      "accountId": "ENT-2051",
+      "company": "PT Sejahtera Agro Lestari",
+      "segment": "Agriculture",
+      "products": "Corporate mobile 520 lines; IoT soil sensors",
+      "monthlyBillingIdr": 133000000,
+      "contractStart": "2025-02-01",
+      "contractEnd": "2027-01-31",
+      "contractStatus": "Active",
+      "accountManager": "Dewi Lestari"
+    },
+    {
+      "accountId": "ENT-2052",
+      "company": "PT Nusa Media Kreatif",
+      "segment": "Real estate",
+      "products": "IP transit 20 Gbps; Corporate mobile 120 lines",
+      "monthlyBillingIdr": 58000000,
+      "contractStart": "2025-08-16",
+      "contractEnd": "2027-08-15",
+      "contractStatus": "Active",
+      "accountManager": "Rizky Pratama"
+    }
+  ],
+  "tickets": [
+    {
+      "ticketId": "SD-57104",
+      "accountId": "ENT-2051",
+      "opened": "2026-06-02",
+      "category": "Complaint",
+      "subject": "No coverage at Jambi plantation office",
+      "status": "Open",
+      "handledBy": "Rina Marlina"
+    },
+    {
+      "ticketId": "SD-57966",
+      "accountId": "ENT-2050",
+      "opened": "2026-08-19",
+      "category": "Complaint",
+      "subject": "Weak signal in tower 3 lobby",
+      "status": "Resolved",
+      "resolved": "2026-08-23",
+      "resolution": "Indoor repeater installed in the tower 3 lobby.",
+      "handledBy": "Dimas Saputra"
+    },
+    {
+      "ticketId": "SD-57980",
+      "accountId": "ENT-2045",
+      "opened": "2026-08-20",
+      "category": "Complaint",
+      "subject": "Wi-Fi outage at 4 clinics in Bandung",
+      "status": "Resolved",
+      "resolved": "2026-08-21",
+      "resolution": "Power supply replaced; all 4 clinics back online next day. Clinics could not take bookings during the outage.",
+      "handledBy": "Ayu Pratiwi"
+    },
+    {
+      "ticketId": "SD-57991",
+      "accountId": "ENT-2047",
+      "opened": "2026-08-22",
+      "category": "Request",
+      "subject": "Add 4 SIM lines for new site supervisors",
+      "status": "Resolved",
+      "resolved": "2026-08-26",
+      "handledBy": "Rina Marlina"
+    },
+    {
+      "ticketId": "SD-58011",
+      "accountId": "ENT-2046",
+      "opened": "2026-08-25",
+      "category": "Request",
+      "subject": "Onboard 6 new stores to SD-WAN",
+      "status": "Resolved",
+      "resolved": "2026-08-29",
+      "handledBy": "Dimas Saputra"
+    },
+    {
+      "ticketId": "SD-58034",
+      "accountId": "ENT-2052",
+      "opened": "2026-08-29",
+      "category": "Request",
+      "subject": "Static IP address for the editing suite",
+      "status": "Resolved",
+      "resolved": "2026-09-01",
+      "handledBy": "Agus Setiawan"
+    },
+    {
+      "ticketId": "SD-58052",
+      "accountId": "ENT-2045",
+      "opened": "2026-09-01",
+      "category": "Request",
+      "subject": "Add 10 lines for new clinic staff",
+      "status": "Resolved",
+      "resolved": "2026-09-02",
+      "handledBy": "Ayu Pratiwi"
+    },
+    {
+      "ticketId": "SD-58077",
+      "accountId": "ENT-2042",
+      "opened": "2026-09-02",
+      "category": "Request",
+      "subject": "Copy of the August invoice for audit",
+      "status": "Resolved",
+      "resolved": "2026-09-04",
+      "handledBy": "Dimas Saputra"
+    },
+    {
+      "ticketId": "SD-58103",
+      "accountId": "ENT-2041",
+      "opened": "2026-09-03",
+      "category": "Complaint",
+      "subject": "Intermittent packet loss at Surabaya branch",
+      "status": "Resolved",
+      "resolved": "2026-09-05",
+      "resolution": "Faulty branch router replaced.",
+      "handledBy": "Ayu Pratiwi"
+    },
+    {
+      "ticketId": "SD-58128",
+      "accountId": "ENT-2043",
+      "opened": "2026-09-08",
+      "category": "Request",
+      "subject": "Quote: upgrade dedicated internet to 1 Gbps",
+      "status": "Resolved",
+      "resolved": "2026-09-09",
+      "handledBy": "Rina Marlina"
+    },
+    {
+      "ticketId": "SD-58199",
+      "accountId": "ENT-2051",
+      "opened": "2026-09-10",
+      "category": "Complaint",
+      "subject": "Sensor data gaps every night",
+      "status": "Resolved",
+      "resolved": "2026-09-12",
+      "resolution": "Nightly maintenance window moved; sensor gaps stopped.",
+      "handledBy": "Rina Marlina"
+    },
+    {
+      "ticketId": "SD-58157",
+      "accountId": "ENT-2050",
+      "opened": "2026-09-11",
+      "category": "Request",
+      "subject": "Change billing contact to the new finance lead",
+      "status": "Resolved",
+      "resolved": "2026-09-13",
+      "handledBy": "Dimas Saputra"
+    },
+    {
+      "ticketId": "SD-58190",
+      "accountId": "ENT-2041",
+      "opened": "2026-09-15",
+      "category": "Request",
+      "subject": "Add 2 SIM lines for new drivers",
+      "status": "Resolved",
+      "resolved": "2026-09-18",
+      "handledBy": "Ayu Pratiwi"
+    },
+    {
+      "ticketId": "SD-58241",
+      "accountId": "ENT-2049",
+      "opened": "2026-09-17",
+      "category": "Complaint",
+      "subject": "Outage on data centre cross-connect",
+      "status": "Open",
+      "handledBy": "Ayu Pratiwi"
+    },
+    {
+      "ticketId": "SD-58214",
+      "accountId": "ENT-2041",
+      "opened": "2026-09-18",
+      "category": "Request",
+      "subject": "Open port 8443 for the payment gateway",
+      "status": "Resolved",
+      "resolved": "2026-09-21",
+      "handledBy": "Dimas Saputra"
+    },
+    {
+      "ticketId": "SD-58266",
+      "accountId": "ENT-2045",
+      "opened": "2026-09-22",
+      "category": "Complaint",
+      "subject": "Wrong tariff applied to 40 lines",
+      "status": "Resolved",
+      "resolved": "2026-10-20",
+      "resolution": "Tariff corrected and the difference credited, after two follow-ups by the client.",
+      "handledBy": "Dimas Saputra"
+    },
+    {
+      "ticketId": "SD-58233",
+      "accountId": "ENT-2047",
+      "opened": "2026-09-24",
+      "category": "Request",
+      "subject": "Site survey for the Kalimantan camp office",
+      "status": "Resolved",
+      "resolved": "2026-09-26",
+      "handledBy": "Rina Marlina"
+    },
+    {
+      "ticketId": "SD-58298",
+      "accountId": "ENT-2049",
+      "opened": "2026-09-29",
+      "category": "Request",
+      "subject": "Add two users to the customer portal",
+      "status": "Resolved",
+      "resolved": "2026-10-02",
+      "handledBy": "Ayu Pratiwi"
+    },
+    {
+      "ticketId": "SD-58349",
+      "accountId": "ENT-2046",
+      "opened": "2026-09-30",
+      "category": "Request",
+      "subject": "Guest Wi-Fi splash page update",
+      "status": "Resolved",
+      "resolved": "2026-10-02",
+      "handledBy": "Dimas Saputra"
+    },
+    {
+      "ticketId": "SD-58377",
+      "accountId": "ENT-2042",
+      "opened": "2026-10-02",
+      "category": "Request",
+      "subject": "Quote for bandwidth upgrade at Bekasi plant",
+      "status": "Resolved",
+      "resolved": "2026-10-04",
+      "handledBy": "Dimas Saputra"
+    },
+    {
+      "ticketId": "SD-58321",
+      "accountId": "ENT-2052",
+      "opened": "2026-10-03",
+      "category": "Request",
+      "subject": "Increase cloud backup quota to 30 TB",
+      "status": "Resolved",
+      "resolved": "2026-10-05",
+      "handledBy": "Agus Setiawan"
+    },
+    {
+      "ticketId": "SD-58361",
+      "accountId": "ENT-2044",
+      "opened": "2026-10-05",
+      "category": "Complaint",
+      "subject": "Still billed at old rate after contract end date",
+      "status": "Open",
+      "handledBy": "Agus Setiawan"
+    },
+    {
+      "ticketId": "SD-58402",
+      "accountId": "ENT-2048",
+      "opened": "2026-10-06",
+      "category": "Request",
+      "subject": "Transfer services to new company name after merger",
+      "status": "Open",
+      "handledBy": "Agus Setiawan"
+    },
+    {
+      "ticketId": "SD-58412",
+      "accountId": "ENT-2041",
+      "opened": "2026-10-11",
+      "category": "Complaint",
+      "subject": "Invoice charged twice for October",
+      "status": "Resolved",
+      "resolved": "2026-10-13",
+      "resolution": "Duplicate charge refunded on the November invoice.",
+      "handledBy": "Ayu Pratiwi"
+    },
+    {
+      "ticketId": "SD-58426",
+      "accountId": "ENT-2044",
+      "opened": "2026-10-13",
+      "category": "Request",
+      "subject": "Vessel data plan report for September",
+      "status": "Resolved",
+      "resolved": "2026-10-16",
+      "handledBy": "Agus Setiawan"
+    },
+    {
+      "ticketId": "SD-58455",
+      "accountId": "ENT-2045",
+      "opened": "2026-10-15",
+      "category": "Request",
+      "subject": "Change billing contact",
+      "status": "Resolved",
+      "resolved": "2026-10-19",
+      "handledBy": "Ayu Pratiwi"
+    },
+    {
+      "ticketId": "SD-58470",
+      "accountId": "ENT-2051",
+      "opened": "2026-10-17",
+      "category": "Request",
+      "subject": "Move the router to the new warehouse floor",
+      "status": "Resolved",
+      "resolved": "2026-10-20",
+      "handledBy": "Agus Setiawan"
+    },
+    {
+      "ticketId": "SD-58498",
+      "accountId": "ENT-2043",
+      "opened": "2026-10-20",
+      "category": "Complaint",
+      "subject": "Late installation at new Cikarang warehouse",
+      "status": "Resolved",
+      "resolved": "2026-11-06",
+      "resolution": "Installed 17 days late; contractor shortage at the site.",
+      "handledBy": "Rina Marlina"
+    },
+    {
+      "ticketId": "SD-58517",
+      "accountId": "ENT-2046",
+      "opened": "2026-10-22",
+      "category": "Request",
+      "subject": "Install access points at two new stores",
+      "status": "Resolved",
+      "resolved": "2026-10-24",
+      "handledBy": "Rina Marlina"
+    },
+    {
+      "ticketId": "SD-58533",
+      "accountId": "ENT-2051",
+      "opened": "2026-10-25",
+      "category": "Complaint",
+      "subject": "Roaming charges on field staff lines",
+      "status": "Resolved",
+      "resolved": "2026-11-01",
+      "resolution": "Roaming disabled on field lines; charges reversed.",
+      "handledBy": "Rina Marlina"
+    },
+    {
+      "ticketId": "SD-58571",
+      "accountId": "ENT-2049",
+      "opened": "2026-10-30",
+      "category": "Complaint",
+      "subject": "Port change request not carried out",
+      "status": "Resolved",
+      "resolved": "2026-11-02",
+      "resolution": "Port change done after the change window was rebooked.",
+      "handledBy": "Dimas Saputra"
+    },
+    {
+      "ticketId": "SD-58587",
+      "accountId": "ENT-2043",
+      "opened": "2026-10-31",
+      "category": "Request",
+      "subject": "Usage report for Q3 fleet SIMs",
+      "status": "Resolved",
+      "resolved": "2026-11-04",
+      "handledBy": "Agus Setiawan"
+    },
+    {
+      "ticketId": "SD-58602",
+      "accountId": "ENT-2045",
+      "opened": "2026-11-01",
+      "category": "Complaint",
+      "subject": "SIM replacements delayed 2 weeks",
+      "status": "Resolved",
+      "resolved": "2026-11-08",
+      "resolution": "Replacement SIMs couriered; stock issue at the warehouse.",
+      "handledBy": "Ayu Pratiwi"
+    },
+    {
+      "ticketId": "SD-58641",
+      "accountId": "ENT-2044",
+      "opened": "2026-11-03",
+      "category": "Complaint",
+      "subject": "No reply from account team for 3 weeks",
+      "status": "Open",
+      "handledBy": "Ayu Pratiwi"
+    },
+    {
+      "ticketId": "SD-58622",
+      "accountId": "ENT-2050",
+      "opened": "2026-11-05",
+      "category": "Request",
+      "subject": "Add 5 lines for building management",
+      "status": "Resolved",
+      "resolved": "2026-11-08",
+      "handledBy": "Rina Marlina"
+    },
+    {
+      "ticketId": "SD-58655",
+      "accountId": "ENT-2047",
+      "opened": "2026-11-06",
+      "category": "Request",
+      "subject": "Add a VPN user for the head office",
+      "status": "Open",
+      "handledBy": "Agus Setiawan"
+    },
+    {
+      "ticketId": "SD-58690",
+      "accountId": "ENT-2046",
+      "opened": "2026-11-10",
+      "category": "Request",
+      "subject": "Report of monthly store uptime",
+      "status": "Open",
+      "handledBy": "Dimas Saputra"
+    },
+    {
+      "ticketId": "SD-58706",
+      "accountId": "ENT-2052",
+      "opened": "2026-11-11",
+      "category": "Request",
+      "subject": "Add a backup line for the broadcast studio",
+      "status": "Open",
+      "handledBy": "Ayu Pratiwi"
+    },
+    {
+      "ticketId": "SD-58733",
+      "accountId": "ENT-2041",
+      "opened": "2026-11-12",
+      "category": "Complaint",
+      "subject": "SD-WAN link down at Medan office for 6 hours",
+      "status": "Open",
+      "handledBy": "Ayu Pratiwi"
+    },
+    {
+      "ticketId": "SD-58751",
+      "accountId": "ENT-2049",
+      "opened": "2026-11-14",
+      "category": "Complaint",
+      "subject": "Escalation: second outage this quarter",
+      "status": "Open",
+      "handledBy": "Ayu Pratiwi"
+    }
+  ]
+}

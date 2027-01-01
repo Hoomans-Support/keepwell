@@ -1,0 +1,88 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="DraftWithGenAI" sap2010:ExpressionActivityEditor.ExpressionActivityEditor="C#" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:isactr="http://schemas.uipath.com/workflow/integration-service-activities/isactr" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_Prompt" Type="InArgument(x:String)" />
+    <x:Property Name="in_Instruction" Type="InArgument(x:String)" />
+    <x:Property Name="out_Text" Type="OutArgument(x:String)" />
+  </x:Members>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Linq</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.IntegrationService.Activities.Runtime</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Draft with UiPath GenAI (Content Generation)" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap2010:Annotation.AnnotationText>Idea 1 (18 Nov): one Content Generation call through the UiPath GenAI Activities connection (AI Trust Layer, AI units). Called by DraftOutcome.cs with the prompt built by NotesDraft; NotesDraft.Check checks the reply before anything reaches the outcome form. Sits in XAML because the coded connector call cannot send this multipart endpoint's request.</sap2010:Annotation.AnnotationText>
+    <isactr:ConnectorActivity Configuration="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" ConnectionId="3e436c1f-4ced-4bdf-9029-b3334421d74a" DisplayName="Content Generation: draft the follow-up plan" UiPathActivityTypeId="aba52a00-4c05-318d-8f99-5ad924b2f277" sap2010:WorkflowViewState.IdRef="ConnectorActivity_1">
+      <isactr:ConnectorActivity.FieldObjects>
+          <isactr:FieldObject Name="modelName" Type="FieldArgument" />
+          <isactr:FieldObject Name="RagRequest" Type="FieldArgument" />
+          <isactr:FieldObject Name="prompt" Type="FieldArgument">
+            <isactr:FieldObject.Value>
+              <InArgument x:TypeArguments="x:String">
+                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">in_Prompt</CSharpValue>
+              </InArgument>
+            </isactr:FieldObject.Value>
+          </isactr:FieldObject>
+          <isactr:FieldObject Name="isPIIEnabled" Type="FieldArgument" />
+          <isactr:FieldObject Name="isFilterPIIEnabled" Type="FieldArgument" />
+          <isactr:FieldObject Name="languageCode" Type="FieldArgument" />
+          <isactr:FieldObject Name="piiEntityCategories_array" Type="FieldArgument" />
+          <isactr:FieldObject Name="confidenceThreshold" Type="FieldArgument" />
+          <isactr:FieldObject Name="instruction" Type="FieldArgument">
+            <isactr:FieldObject.Value>
+              <InArgument x:TypeArguments="x:String">
+                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2">in_Instruction</CSharpValue>
+              </InArgument>
+            </isactr:FieldObject.Value>
+          </isactr:FieldObject>
+          <isactr:FieldObject Name="topK" Type="FieldArgument" />
+          <isactr:FieldObject Name="contextGrounding" Type="FieldArgument" />
+          <isactr:FieldObject Name="_file" Type="FieldArgument" />
+          <isactr:FieldObject Name="folderKey" Type="FieldArgument" />
+          <isactr:FieldObject Name="topP" Type="FieldArgument" />
+          <isactr:FieldObject Name="indexID" Type="FieldArgument" />
+          <isactr:FieldObject Name="max_tokens" Type="FieldArgument">
+            <isactr:FieldObject.Value>
+              <InArgument x:TypeArguments="x:Int32">
+                <CSharpValue x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">1200</CSharpValue>
+              </InArgument>
+            </isactr:FieldObject.Value>
+          </isactr:FieldObject>
+          <isactr:FieldObject Name="temperature" Type="FieldArgument">
+            <isactr:FieldObject.Value>
+              <InArgument x:TypeArguments="x:Double">
+                <CSharpValue x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">0.0</CSharpValue>
+              </InArgument>
+            </isactr:FieldObject.Value>
+          </isactr:FieldObject>
+          <isactr:FieldObject Name="frequency_penalty" Type="FieldArgument" />
+          <isactr:FieldObject Name="numberOfResults" Type="FieldArgument" />
+          <isactr:FieldObject Name="presence_penalty" Type="FieldArgument" />
+          <isactr:FieldObject Name="n" Type="FieldArgument" />
+          <isactr:FieldObject Name="top_p" Type="FieldArgument" />
+          <isactr:FieldObject Name="_stop" Type="FieldArgument" />
+          <isactr:FieldObject Name="Xminus_signElementsminus_signServiceminus_signProfile" Type="FieldArgument" />
+          <isactr:FieldObject Name="xminus_signuipathminus_signisminus_signstaticminus_signtelemetryminus_signparamminus_signactivityName" Type="FieldArgument" />
+          <isactr:FieldObject Name="out_text" Type="FieldArgument">
+            <isactr:FieldObject.Value>
+              <OutArgument x:TypeArguments="x:String">
+                <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_5">out_Text</CSharpReference>
+              </OutArgument>
+            </isactr:FieldObject.Value>
+          </isactr:FieldObject>
+          <isactr:FieldObject Name="out_maskedText" Type="FieldArgument" />
+          <isactr:FieldObject Name="Jit_v2_sub_generateChatCompletion" Type="FieldArgument" />
+          <isactr:FieldObject Name="out_contextGroundingCitationsString" Type="FieldArgument" />
+      </isactr:ConnectorActivity.FieldObjects>
+    </isactr:ConnectorActivity>
+  </Sequence>
+</Activity>

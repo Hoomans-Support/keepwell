@@ -1,0 +1,598 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="ProcessAccountReview" sap2010:ExpressionActivityEditor.ExpressionActivityEditor="C#" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:local="clr-namespace:research_copilot;assembly=DataService.research_copilot" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:upad="clr-namespace:UiPath.Persistence.Activities.Delay;assembly=UiPath.Persistence.Activities" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:uda="clr-namespace:UiPath.DataService.Activities;assembly=UiPath.DataService.Activities.Core" xmlns:udam="clr-namespace:UiPath.DataService.Activities.Models;assembly=UiPath.DataService.Activities.Core" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:upaf="clr-namespace:UiPath.Persistence.Activities.FormTask;assembly=UiPath.Persistence.Activities" xmlns:upat="clr-namespace:UiPath.Persistence.Activities.Tasks;assembly=UiPath.Persistence.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_DryRun" Type="InArgument(x:Boolean)" />
+    <x:Property Name="in_ChaseAfterMinutes" Type="InArgument(x:Int32)" />
+    <x:Property Name="in_ResponsesDir" Type="InArgument(x:String)" />
+    <x:Property Name="in_NotesWaitMinutes" Type="InArgument(x:Int32)" />
+  </x:Members>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Persistence.Activities.FormTask</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>UiPath.DataService.Activities</x:String>
+      <x:String>UiPath.DataService.Activities.Models</x:String>
+      <x:String>UiPath.DataService.Definition</x:String>
+      <x:String>research_copilot</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.CSharp</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Persistence.Activities</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>research-copilot.Core</AssemblyReference>
+      <AssemblyReference>UiPath.DataService.Activities.Core</AssemblyReference>
+      <AssemblyReference>UiPath.DataService.Definition</AssemblyReference>
+      <AssemblyReference>DataService.research_copilot</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Process one account review" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap2010:Annotation.AnnotationText>Build item 10. Started by the queue trigger on AccountReviews, one job per item. PrepareAccountReview (coded) takes the item and does everything up to the review call, then closes the item. If the account needs a call, the job creates the Action Center task "record the review outcome", suspends until the director completes it, and RecordReviewOutcome writes the register and the review board. Missing answers bring the form back, at most 3 times.</sap2010:Annotation.AnnotationText>
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:Boolean" Name="waitForOutcome" />
+      <Variable x:TypeArguments="x:String" Name="summary" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="taskFields" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="registerFields" />
+      <Variable x:TypeArguments="x:String" Default="" Name="problems" />
+      <Variable x:TypeArguments="x:String" Name="formJson" />
+      <Variable x:TypeArguments="x:String" Name="taskAction" />
+      <Variable x:TypeArguments="upaf:FormTaskData" Name="outcomeTask" />
+      <Variable x:TypeArguments="upaf:FormTaskData" Name="completedTask" />
+      <Variable x:TypeArguments="s:Guid" Name="registerRecordId" />
+      <Variable x:TypeArguments="x:String" Name="draftJson" />
+    </Sequence.Variables>
+    <ui:InvokeWorkflowFile DisplayName="Prepare the review (PrepareAccountReview.cs)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="PrepareAccountReview.cs">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:Boolean" x:Key="book">
+          <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">!in_DryRun</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="x:Int32" x:Key="chaseAfterMinutes">
+          <CSharpValue x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2">in_ChaseAfterMinutes</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="responsesDir">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">in_ResponsesDir ?? ""</CSharpValue>
+        </InArgument>
+        <OutArgument x:TypeArguments="x:Boolean" x:Key="waitForOutcome">
+          <CSharpReference x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpReference`1_1">waitForOutcome</CSharpReference>
+        </OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="summary">
+          <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_2">summary</CSharpReference>
+        </OutArgument>
+        <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="taskFields">
+          <CSharpReference x:TypeArguments="scg:Dictionary(x:String, x:String)" sap2010:WorkflowViewState.IdRef="CSharpReference`1_3">taskFields</CSharpReference>
+        </OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:LogMessage DisplayName="Log what was prepared" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info">
+      <ui:LogMessage.Message>
+        <InArgument x:TypeArguments="x:Object">
+          <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">summary</CSharpValue>
+        </InArgument>
+      </ui:LogMessage.Message>
+    </ui:LogMessage>
+    <If DisplayName="If the account needs a review call" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Condition>
+        <InArgument x:TypeArguments="x:Boolean">
+          <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">waitForOutcome</CSharpValue>
+        </InArgument>
+      </If.Condition>
+      <If.Then>
+        <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <TryCatch DisplayName="Open the register record (Data Fabric ReviewRecord)" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+            <TryCatch.Try>
+              <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                <Sequence.Variables>
+                  <Variable x:TypeArguments="local:ReviewRecord" Name="openedRecord" />
+                </Sequence.Variables>
+                <uda:CreateEntityRecord x:TypeArguments="local:ReviewRecord" VisibleDynamicPropertiesInfo="{x:Null}" ContinueOnError="False" DisplayName="Create ReviewRecord: waiting for the review call" EntityId="0af48b65-3ae0-f111-91f2-000d3ab0541e" ExpansionDepth="2" sap2010:WorkflowViewState.IdRef="CreateEntityRecord_1" TimeoutInMs="30000">
+                  <uda:CreateEntityRecord.IsInRecordView>
+                    <InArgument x:TypeArguments="x:Boolean">
+                      <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_26">false</CSharpValue>
+                    </InArgument>
+                  </uda:CreateEntityRecord.IsInRecordView>
+                  <uda:CreateEntityRecord.InputEntityInFieldView>
+                    <InArgument x:TypeArguments="local:ReviewRecord">
+                      <CSharpValue x:TypeArguments="local:ReviewRecord" sap2010:WorkflowViewState.IdRef="CSharpValue`1_27">new research_copilot.ReviewRecord { reviewId = taskFields["reviewId"], account = taskFields["account"], accountName = taskFields["accountName"], manager = taskFields["manager"], reviewedOn = taskFields["reviewedOn"], reviewTrigger = taskFields["reviewTrigger"], tier = taskFields["tier"], points = decimal.Parse(taskFields["points"]), changeSummary = taskFields["changeSummary"], rulesFired = taskFields["rulesFired"], checklist = taskFields["checklist"], reviewStatus = taskFields["reviewStatus"], reviewCall = taskFields["reviewCall"] }</CSharpValue>
+                    </InArgument>
+                  </uda:CreateEntityRecord.InputEntityInFieldView>
+                  <uda:CreateEntityRecord.OutputEntity>
+                    <OutArgument x:TypeArguments="local:ReviewRecord">
+                      <CSharpReference x:TypeArguments="local:ReviewRecord" sap2010:WorkflowViewState.IdRef="CSharpReference`1_10">openedRecord</CSharpReference>
+                    </OutArgument>
+                  </uda:CreateEntityRecord.OutputEntity>
+                  <uda:CreateEntityRecord.State>
+                    <udam:RecordState IsInRecordView="False" RequiredFieldCount="2">
+                      <udam:RecordState.SelectedFields>
+                        <scg:List x:TypeArguments="udam:DynamicEntityField">
+                          <udam:DynamicEntityField Id="14f48b65-3ae0-f111-91f2-000d3ab0541e" IsRequired="True" Name="reviewId">
+                            <udam:DynamicEntityField.ArgumentValue>
+                              <InArgument x:TypeArguments="x:String">
+                                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_28">taskFields["reviewId"]</CSharpValue>
+                              </InArgument>
+                            </udam:DynamicEntityField.ArgumentValue>
+                          </udam:DynamicEntityField>
+                          <udam:DynamicEntityField Id="15f48b65-3ae0-f111-91f2-000d3ab0541e" IsRequired="True" Name="account">
+                            <udam:DynamicEntityField.ArgumentValue>
+                              <InArgument x:TypeArguments="x:String">
+                                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_29">taskFields["account"]</CSharpValue>
+                              </InArgument>
+                            </udam:DynamicEntityField.ArgumentValue>
+                          </udam:DynamicEntityField>
+                          <udam:DynamicEntityField Id="16f48b65-3ae0-f111-91f2-000d3ab0541e" IsRequired="False" Name="accountName">
+                            <udam:DynamicEntityField.ArgumentValue>
+                              <InArgument x:TypeArguments="x:String">
+                                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_30">taskFields["accountName"]</CSharpValue>
+                              </InArgument>
+                            </udam:DynamicEntityField.ArgumentValue>
+                          </udam:DynamicEntityField>
+                          <udam:DynamicEntityField Id="17f48b65-3ae0-f111-91f2-000d3ab0541e" IsRequired="False" Name="manager">
+                            <udam:DynamicEntityField.ArgumentValue>
+                              <InArgument x:TypeArguments="x:String">
+                                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_31">taskFields["manager"]</CSharpValue>
+                              </InArgument>
+                            </udam:DynamicEntityField.ArgumentValue>
+                          </udam:DynamicEntityField>
+                          <udam:DynamicEntityField Id="18f48b65-3ae0-f111-91f2-000d3ab0541e" IsRequired="False" Name="reviewedOn">
+                            <udam:DynamicEntityField.ArgumentValue>
+                              <InArgument x:TypeArguments="x:String">
+                                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_32">taskFields["reviewedOn"]</CSharpValue>
+                              </InArgument>
+                            </udam:DynamicEntityField.ArgumentValue>
+                          </udam:DynamicEntityField>
+                          <udam:DynamicEntityField Id="19f48b65-3ae0-f111-91f2-000d3ab0541e" IsRequired="False" Name="reviewTrigger">
+                            <udam:DynamicEntityField.ArgumentValue>
+                              <InArgument x:TypeArguments="x:String">
+                                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_33">taskFields["reviewTrigger"]</CSharpValue>
+                              </InArgument>
+                            </udam:DynamicEntityField.ArgumentValue>
+                          </udam:DynamicEntityField>
+                          <udam:DynamicEntityField Id="1af48b65-3ae0-f111-91f2-000d3ab0541e" IsRequired="False" Name="tier">
+                            <udam:DynamicEntityField.ArgumentValue>
+                              <InArgument x:TypeArguments="x:String">
+                                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_34">taskFields["tier"]</CSharpValue>
+                              </InArgument>
+                            </udam:DynamicEntityField.ArgumentValue>
+                          </udam:DynamicEntityField>
+                          <udam:DynamicEntityField Id="1bf48b65-3ae0-f111-91f2-000d3ab0541e" IsRequired="False" Name="points">
+                            <udam:DynamicEntityField.ArgumentValue>
+                              <InArgument x:TypeArguments="x:Decimal">
+                                <CSharpValue x:TypeArguments="x:Decimal" sap2010:WorkflowViewState.IdRef="CSharpValue`1_35">decimal.Parse(taskFields["points"])</CSharpValue>
+                              </InArgument>
+                            </udam:DynamicEntityField.ArgumentValue>
+                          </udam:DynamicEntityField>
+                          <udam:DynamicEntityField Id="1cf48b65-3ae0-f111-91f2-000d3ab0541e" IsRequired="False" Name="changeSummary">
+                            <udam:DynamicEntityField.ArgumentValue>
+                              <InArgument x:TypeArguments="x:String">
+                                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_36">taskFields["changeSummary"]</CSharpValue>
+                              </InArgument>
+                            </udam:DynamicEntityField.ArgumentValue>
+                          </udam:DynamicEntityField>
+                          <udam:DynamicEntityField Id="1df48b65-3ae0-f111-91f2-000d3ab0541e" IsRequired="False" Name="rulesFired">
+                            <udam:DynamicEntityField.ArgumentValue>
+                              <InArgument x:TypeArguments="x:String">
+                                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_37">taskFields["rulesFired"]</CSharpValue>
+                              </InArgument>
+                            </udam:DynamicEntityField.ArgumentValue>
+                          </udam:DynamicEntityField>
+                          <udam:DynamicEntityField Id="1ef48b65-3ae0-f111-91f2-000d3ab0541e" IsRequired="False" Name="checklist">
+                            <udam:DynamicEntityField.ArgumentValue>
+                              <InArgument x:TypeArguments="x:String">
+                                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_38">taskFields["checklist"]</CSharpValue>
+                              </InArgument>
+                            </udam:DynamicEntityField.ArgumentValue>
+                          </udam:DynamicEntityField>
+                          <udam:DynamicEntityField Id="1ff48b65-3ae0-f111-91f2-000d3ab0541e" IsRequired="False" Name="reviewStatus">
+                            <udam:DynamicEntityField.ArgumentValue>
+                              <InArgument x:TypeArguments="x:String">
+                                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_39">taskFields["reviewStatus"]</CSharpValue>
+                              </InArgument>
+                            </udam:DynamicEntityField.ArgumentValue>
+                          </udam:DynamicEntityField>
+                          <udam:DynamicEntityField Id="20f48b65-3ae0-f111-91f2-000d3ab0541e" IsRequired="False" Name="reviewCall">
+                            <udam:DynamicEntityField.ArgumentValue>
+                              <InArgument x:TypeArguments="x:String">
+                                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_40">taskFields["reviewCall"]</CSharpValue>
+                              </InArgument>
+                            </udam:DynamicEntityField.ArgumentValue>
+                          </udam:DynamicEntityField>
+                        </scg:List>
+                      </udam:RecordState.SelectedFields>
+                    </udam:RecordState>
+                  </uda:CreateEntityRecord.State>
+                </uda:CreateEntityRecord>
+                <Assign DisplayName="Keep the record's id for the update" sap2010:WorkflowViewState.IdRef="Assign_2">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="s:Guid">
+                      <CSharpReference x:TypeArguments="s:Guid" sap2010:WorkflowViewState.IdRef="CSharpReference`1_11">registerRecordId</CSharpReference>
+                    </OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="s:Guid">
+                      <CSharpValue x:TypeArguments="s:Guid" sap2010:WorkflowViewState.IdRef="CSharpValue`1_41">(Guid)openedRecord.Id</CSharpValue>
+                    </InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </TryCatch.Try>
+            <TryCatch.Catches>
+              <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+                <ActivityAction x:TypeArguments="s:Exception">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Catch" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                    <ui:LogMessage DisplayName="Log: register record not created" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Warn">
+                      <ui:LogMessage.Message>
+                        <InArgument x:TypeArguments="x:Object">
+                          <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_42">"Data Fabric ReviewRecord not created (the review goes on; register.json has it): " + exception.Message</CSharpValue>
+                        </InArgument>
+                      </ui:LogMessage.Message>
+                    </ui:LogMessage>
+                  </Sequence>
+                </ActivityAction>
+              </Catch>
+            </TryCatch.Catches>
+          </TryCatch>
+          <If DisplayName="If the call has a notes doc: wait for the call, then draft the outcome from the notes" sap2010:WorkflowViewState.IdRef="If_3">
+            <sap2010:Annotation.AnnotationText>Idea 1 (18 Nov). The job suspends (no robot held) until 10 minutes after the call ends, or for in_NotesWaitMinutes when that is above 0 (demo switch, set on the process in Orchestrator). Then DraftOutcome reads the call notes doc, asks UiPath GenAI for a draft and checks it in code; the draft pre-fills the outcome form below. No doc, empty notes or a GenAI failure: the plain form, as before.</sap2010:Annotation.AnnotationText>
+            <If.Condition>
+              <InArgument x:TypeArguments="x:Boolean">
+                <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_68">taskFields.ContainsKey("notesLink") &amp;&amp; taskFields["notesLink"] != ""</CSharpValue>
+              </InArgument>
+            </If.Condition>
+            <If.Then>
+              <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                <upad:ResumeAfterDelay StatusMessage="{x:Null}" WaitItemDataObject="{x:Null}" DisplayName="Wait until the review call is over" sap2010:WorkflowViewState.IdRef="ResumeAfterDelay_1">
+                  <upad:ResumeAfterDelay.ResumeTime>
+                    <InArgument x:TypeArguments="s:DateTime">
+                      <CSharpValue x:TypeArguments="s:DateTime" sap2010:WorkflowViewState.IdRef="CSharpValue`1_69">in_NotesWaitMinutes &gt; 0 ? DateTime.Now.AddMinutes(in_NotesWaitMinutes) : (taskFields.ContainsKey("callEnd") &amp;&amp; taskFields["callEnd"] != "" ? new DateTime(Math.Max(DateTimeOffset.Parse(taskFields["callEnd"]).LocalDateTime.AddMinutes(10).Ticks, DateTime.Now.AddMinutes(1).Ticks)) : DateTime.Now.AddMinutes(1))</CSharpValue>
+                    </InArgument>
+                  </upad:ResumeAfterDelay.ResumeTime>
+                </upad:ResumeAfterDelay>
+                <ui:InvokeWorkflowFile DisplayName="Draft the outcome from the call notes (DraftOutcome.cs)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="DraftOutcome.cs">
+                  <ui:InvokeWorkflowFile.Arguments>
+                    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="taskFields">
+                      <CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:String)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_70">taskFields</CSharpValue>
+                    </InArgument>
+                    <OutArgument x:TypeArguments="x:String" x:Key="Output">
+                      <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_12">draftJson</CSharpReference>
+                    </OutArgument>
+                  </ui:InvokeWorkflowFile.Arguments>
+                </ui:InvokeWorkflowFile>
+                <Assign DisplayName="Pre-fill the form with the draft" sap2010:WorkflowViewState.IdRef="Assign_3">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">
+                      <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_13">formJson</CSharpReference>
+                    </OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_71">string.IsNullOrEmpty(draftJson) ? null : draftJson</CSharpValue>
+                    </InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </If.Then>
+          </If>
+          <ui:InterruptibleDoWhile DisplayName="Until the outcome is complete (at most 3 forms)" sap2010:WorkflowViewState.IdRef="InterruptibleDoWhile_1" MaxIterations="3">
+            <ui:InterruptibleDoWhile.Body>
+              <Sequence DisplayName="Body" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                <upaf:CreateFormTask AutoCompleteOutcome="{x:Null}" BucketFolderPath="{x:Null}" BucketName="{x:Null}" BulkFormLayout="{x:Null}" DynamicFormPath="{x:Null}" ExternalTag="{x:Null}" Group="{x:Null}" Labels="{x:Null}" ReassignGroup="{x:Null}" ReassignUser="{x:Null}" TaskCatalog="{x:Null}" TimeoutMs="{x:Null}" TimerDuration="{x:Null}" BulkFormLayoutGuid="0c6c1e0a-5b2f-4f7e-9d41-7a3e2b9c6d10" DisplayName="Create Form Task: record the review outcome" EnableBulkEdit="False" EnableDynamicForms="False" EnableV2="True" EndCriteria="TaskCompleted" FormLayout="%[{&quot;label&quot;:&quot;Account&quot;,&quot;disabled&quot;:true,&quot;tableView&quot;:true,&quot;key&quot;:&quot;accountTitle&quot;,&quot;type&quot;:&quot;textfield&quot;,&quot;input&quot;:true,&quot;description&quot;:&quot;The account you just reviewed. Grey fields come from the robot's brief and can't be changed.&quot;},{&quot;label&quot;:&quot;Keepwell result&quot;,&quot;disabled&quot;:true,&quot;tableView&quot;:true,&quot;key&quot;:&quot;tierLine&quot;,&quot;type&quot;:&quot;textfield&quot;,&quot;input&quot;:true,&quot;description&quot;:&quot;The tier and points the robot scored against the commercial team's own playbook. The decision is yours.&quot;},{&quot;label&quot;:&quot;Why it was reviewed&quot;,&quot;disabled&quot;:true,&quot;tableView&quot;:true,&quot;key&quot;:&quot;reviewTrigger&quot;,&quot;type&quot;:&quot;textfield&quot;,&quot;input&quot;:true,&quot;description&quot;:&quot;The quarterly review, or a new complaint that changed the score.&quot;},{&quot;label&quot;:&quot;Review call&quot;,&quot;disabled&quot;:true,&quot;tableView&quot;:true,&quot;key&quot;:&quot;reviewCall&quot;,&quot;type&quot;:&quot;textfield&quot;,&quot;input&quot;:true,&quot;description&quot;:&quot;When the call was booked in both calendars.&quot;},{&quot;label&quot;:&quot;What changed since last quarter&quot;,&quot;disabled&quot;:true,&quot;tableView&quot;:true,&quot;key&quot;:&quot;changeSummary&quot;,&quot;type&quot;:&quot;textarea&quot;,&quot;input&quot;:true,&quot;autoExpand&quot;:true,&quot;description&quot;:&quot;Filled in by the robot; you can't change it.&quot;},{&quot;label&quot;:&quot;Please fix this, then press Record outcome again&quot;,&quot;disabled&quot;:true,&quot;tableView&quot;:true,&quot;key&quot;:&quot;problems&quot;,&quot;type&quot;:&quot;textarea&quot;,&quot;input&quot;:true,&quot;autoExpand&quot;:true,&quot;conditional&quot;:{&quot;show&quot;:false,&quot;when&quot;:&quot;problems&quot;,&quot;eq&quot;:&quot;&quot;},&quot;description&quot;:&quot;The robot sent the form back because something was missing. Your other answers are kept.&quot;},{&quot;label&quot;:&quot;Drafted from the call notes&quot;,&quot;autoExpand&quot;:true,&quot;tableView&quot;:true,&quot;key&quot;:&quot;fromNotes&quot;,&quot;type&quot;:&quot;textarea&quot;,&quot;input&quot;:true,&quot;description&quot;:&quot;The robot read the call notes and drafted the plan below. Check every field and change anything that is not right.&quot;,&quot;disabled&quot;:true,&quot;conditional&quot;:{&quot;show&quot;:false,&quot;when&quot;:&quot;fromNotes&quot;,&quot;eq&quot;:&quot;&quot;}},{&quot;label&quot;:&quot;Decision made in the call&quot;,&quot;widget&quot;:&quot;choicesjs&quot;,&quot;tableView&quot;:true,&quot;data&quot;:{&quot;values&quot;:[{&quot;label&quot;:&quot;Renew as is&quot;,&quot;value&quot;:&quot;Renew as is&quot;},{&quot;label&quot;:&quot;Renegotiate&quot;,&quot;value&quot;:&quot;Renegotiate&quot;},{&quot;label&quot;:&quot;Escalate&quot;,&quot;value&quot;:&quot;Escalate&quot;},{&quot;label&quot;:&quot;No action&quot;,&quot;value&quot;:&quot;No action&quot;}]},&quot;validate&quot;:{&quot;required&quot;:true},&quot;key&quot;:&quot;agreedAction&quot;,&quot;type&quot;:&quot;select&quot;,&quot;input&quot;:true,&quot;description&quot;:&quot;Renew as is: no change to the contract. Renegotiate: change price or terms. Escalate: take it higher. No action: nothing more to do.&quot;,&quot;placeholder&quot;:&quot;Choose one&quot;},{&quot;label&quot;:&quot;The decision in a sentence or two&quot;,&quot;autoExpand&quot;:true,&quot;tableView&quot;:true,&quot;key&quot;:&quot;directorNotes&quot;,&quot;type&quot;:&quot;textarea&quot;,&quot;input&quot;:true,&quot;description&quot;:&quot;What you and the account manager decided, and why. It goes on the review board as you write it.&quot;,&quot;placeholder&quot;:&quot;e.g. Renegotiate: credit for the Medan outage, renewal terms in the first week of December.&quot;},{&quot;label&quot;:&quot;Next touchpoint with the client&quot;,&quot;widget&quot;:&quot;choicesjs&quot;,&quot;tableView&quot;:true,&quot;data&quot;:{&quot;values&quot;:[{&quot;label&quot;:&quot;Call&quot;,&quot;value&quot;:&quot;Call&quot;},{&quot;label&quot;:&quot;Meeting&quot;,&quot;value&quot;:&quot;Meeting&quot;},{&quot;label&quot;:&quot;Site visit&quot;,&quot;value&quot;:&quot;Site visit&quot;},{&quot;label&quot;:&quot;Email&quot;,&quot;value&quot;:&quot;Email&quot;}]},&quot;key&quot;:&quot;touchType&quot;,&quot;type&quot;:&quot;select&quot;,&quot;input&quot;:true,&quot;placeholder&quot;:&quot;Choose one&quot;,&quot;description&quot;:&quot;How the client hears from us next.&quot;},{&quot;label&quot;:&quot;Who goes back to the client?&quot;,&quot;tableView&quot;:true,&quot;key&quot;:&quot;owner&quot;,&quot;type&quot;:&quot;textfield&quot;,&quot;input&quot;:true,&quot;description&quot;:&quot;Needed unless you chose No action.&quot;,&quot;placeholder&quot;:&quot;e.g. Sari Wulandari&quot;},{&quot;label&quot;:&quot;By when?&quot;,&quot;tableView&quot;:true,&quot;validate&quot;:{&quot;pattern&quot;:&quot;^\\d{4}-\\d{2}-\\d{2}$&quot;,&quot;customMessage&quot;:&quot;Write the date as year-month-day, for example 2026-12-15.&quot;},&quot;key&quot;:&quot;dueDate&quot;,&quot;type&quot;:&quot;textfield&quot;,&quot;input&quot;:true,&quot;description&quot;:&quot;Year-month-day. Needed unless you chose No action.&quot;,&quot;placeholder&quot;:&quot;e.g. 2026-12-15&quot;},{&quot;label&quot;:&quot;What we promise the client&quot;,&quot;autoExpand&quot;:true,&quot;tableView&quot;:true,&quot;key&quot;:&quot;promises&quot;,&quot;type&quot;:&quot;textarea&quot;,&quot;input&quot;:true,&quot;description&quot;:&quot;One per line.&quot;,&quot;placeholder&quot;:&quot;e.g. Credit for the Medan outage on the December invoice&quot;},{&quot;label&quot;:&quot;Internal fixes behind it&quot;,&quot;autoExpand&quot;:true,&quot;tableView&quot;:true,&quot;key&quot;:&quot;fixes&quot;,&quot;type&quot;:&quot;textarea&quot;,&quot;input&quot;:true,&quot;description&quot;:&quot;One per line: what; who; by when.&quot;,&quot;placeholder&quot;:&quot;e.g. Correct the old-rate invoices; Billing; 2026-11-30&quot;},{&quot;label&quot;:&quot;How we'll know it worked&quot;,&quot;tableView&quot;:true,&quot;key&quot;:&quot;successCheck&quot;,&quot;type&quot;:&quot;textfield&quot;,&quot;input&quot;:true,&quot;description&quot;:&quot;One line. It goes on the review board.&quot;,&quot;placeholder&quot;:&quot;e.g. Renewal signed by 15 Dec&quot;},{&quot;label&quot;:&quot;Signed off by&quot;,&quot;tableView&quot;:true,&quot;key&quot;:&quot;signedOffBy&quot;,&quot;type&quot;:&quot;textfield&quot;,&quot;input&quot;:true,&quot;description&quot;:&quot;Your name, as business unit director. Needed for a retention case; leave empty for a check-in call.&quot;,&quot;placeholder&quot;:&quot;e.g. your full name&quot;},{&quot;label&quot;:&quot;Follow-up email to the account manager&quot;,&quot;autoExpand&quot;:true,&quot;tableView&quot;:true,&quot;key&quot;:&quot;followUpEmail&quot;,&quot;type&quot;:&quot;textarea&quot;,&quot;input&quot;:true,&quot;description&quot;:&quot;Drafted by the robot when there are call notes; write or change it as you like. Sent exactly as it stands.&quot;,&quot;placeholder&quot;:&quot;e.g. Thanks for the call. As agreed: ...&quot;},{&quot;label&quot;:&quot;Send it when I record the outcome&quot;,&quot;tableView&quot;:false,&quot;defaultValue&quot;:true,&quot;key&quot;:&quot;sendFollowUp&quot;,&quot;type&quot;:&quot;checkbox&quot;,&quot;input&quot;:true,&quot;conditional&quot;:{&quot;show&quot;:false,&quot;when&quot;:&quot;followUpEmail&quot;,&quot;eq&quot;:&quot;&quot;}},{&quot;label&quot;:&quot;From the brief: item 1&quot;,&quot;disabled&quot;:true,&quot;tableView&quot;:true,&quot;key&quot;:&quot;todo1&quot;,&quot;type&quot;:&quot;textfield&quot;,&quot;input&quot;:true,&quot;conditional&quot;:{&quot;show&quot;:false,&quot;when&quot;:&quot;todo1&quot;,&quot;eq&quot;:&quot;&quot;},&quot;description&quot;:&quot;Tick it if it was covered in the call.&quot;},{&quot;label&quot;:&quot;Covered in the call&quot;,&quot;tableView&quot;:false,&quot;defaultValue&quot;:false,&quot;key&quot;:&quot;done1&quot;,&quot;type&quot;:&quot;checkbox&quot;,&quot;input&quot;:true,&quot;conditional&quot;:{&quot;show&quot;:false,&quot;when&quot;:&quot;todo1&quot;,&quot;eq&quot;:&quot;&quot;}},{&quot;label&quot;:&quot;From the brief: item 2&quot;,&quot;disabled&quot;:true,&quot;tableView&quot;:true,&quot;key&quot;:&quot;todo2&quot;,&quot;type&quot;:&quot;textfield&quot;,&quot;input&quot;:true,&quot;conditional&quot;:{&quot;show&quot;:false,&quot;when&quot;:&quot;todo2&quot;,&quot;eq&quot;:&quot;&quot;},&quot;description&quot;:&quot;Tick it if it was covered in the call.&quot;},{&quot;label&quot;:&quot;Covered in the call&quot;,&quot;tableView&quot;:false,&quot;defaultValue&quot;:false,&quot;key&quot;:&quot;done2&quot;,&quot;type&quot;:&quot;checkbox&quot;,&quot;input&quot;:true,&quot;conditional&quot;:{&quot;show&quot;:false,&quot;when&quot;:&quot;todo2&quot;,&quot;eq&quot;:&quot;&quot;}},{&quot;label&quot;:&quot;From the brief: item 3&quot;,&quot;disabled&quot;:true,&quot;tableView&quot;:true,&quot;key&quot;:&quot;todo3&quot;,&quot;type&quot;:&quot;textfield&quot;,&quot;input&quot;:true,&quot;conditional&quot;:{&quot;show&quot;:false,&quot;when&quot;:&quot;todo3&quot;,&quot;eq&quot;:&quot;&quot;},&quot;description&quot;:&quot;Tick it if it was covered in the call.&quot;},{&quot;label&quot;:&quot;Covered in the call&quot;,&quot;tableView&quot;:false,&quot;defaultValue&quot;:false,&quot;key&quot;:&quot;done3&quot;,&quot;type&quot;:&quot;checkbox&quot;,&quot;input&quot;:true,&quot;conditional&quot;:{&quot;show&quot;:false,&quot;when&quot;:&quot;todo3&quot;,&quot;eq&quot;:&quot;&quot;}},{&quot;label&quot;:&quot;From the brief: item 4&quot;,&quot;disabled&quot;:true,&quot;tableView&quot;:true,&quot;key&quot;:&quot;todo4&quot;,&quot;type&quot;:&quot;textfield&quot;,&quot;input&quot;:true,&quot;conditional&quot;:{&quot;show&quot;:false,&quot;when&quot;:&quot;todo4&quot;,&quot;eq&quot;:&quot;&quot;},&quot;description&quot;:&quot;Tick it if it was covered in the call.&quot;},{&quot;label&quot;:&quot;Covered in the call&quot;,&quot;tableView&quot;:false,&quot;defaultValue&quot;:false,&quot;key&quot;:&quot;done4&quot;,&quot;type&quot;:&quot;checkbox&quot;,&quot;input&quot;:true,&quot;conditional&quot;:{&quot;show&quot;:false,&quot;when&quot;:&quot;todo4&quot;,&quot;eq&quot;:&quot;&quot;}},{&quot;label&quot;:&quot;From the brief: item 5&quot;,&quot;disabled&quot;:true,&quot;tableView&quot;:true,&quot;key&quot;:&quot;todo5&quot;,&quot;type&quot;:&quot;textfield&quot;,&quot;input&quot;:true,&quot;conditional&quot;:{&quot;show&quot;:false,&quot;when&quot;:&quot;todo5&quot;,&quot;eq&quot;:&quot;&quot;},&quot;description&quot;:&quot;Tick it if it was covered in the call.&quot;},{&quot;label&quot;:&quot;Covered in the call&quot;,&quot;tableView&quot;:false,&quot;defaultValue&quot;:false,&quot;key&quot;:&quot;done5&quot;,&quot;type&quot;:&quot;checkbox&quot;,&quot;input&quot;:true,&quot;conditional&quot;:{&quot;show&quot;:false,&quot;when&quot;:&quot;todo5&quot;,&quot;eq&quot;:&quot;&quot;}},{&quot;label&quot;:&quot;From the brief: item 6&quot;,&quot;disabled&quot;:true,&quot;tableView&quot;:true,&quot;key&quot;:&quot;todo6&quot;,&quot;type&quot;:&quot;textfield&quot;,&quot;input&quot;:true,&quot;conditional&quot;:{&quot;show&quot;:false,&quot;when&quot;:&quot;todo6&quot;,&quot;eq&quot;:&quot;&quot;},&quot;description&quot;:&quot;Tick it if it was covered in the call.&quot;},{&quot;label&quot;:&quot;Covered in the call&quot;,&quot;tableView&quot;:false,&quot;defaultValue&quot;:false,&quot;key&quot;:&quot;done6&quot;,&quot;type&quot;:&quot;checkbox&quot;,&quot;input&quot;:true,&quot;conditional&quot;:{&quot;show&quot;:false,&quot;when&quot;:&quot;todo6&quot;,&quot;eq&quot;:&quot;&quot;}},{&quot;mask&quot;:false,&quot;customClass&quot;:&quot;uipath-button-container&quot;,&quot;tableView&quot;:true,&quot;alwaysEnabled&quot;:false,&quot;type&quot;:&quot;table&quot;,&quot;input&quot;:false,&quot;key&quot;:&quot;key&quot;,&quot;label&quot;:&quot;label&quot;,&quot;rows&quot;:[[{&quot;components&quot;:[{&quot;label&quot;:&quot;Record outcome&quot;,&quot;tableView&quot;:false,&quot;key&quot;:&quot;record&quot;,&quot;custom&quot;:&quot;instance.emit('executeDoBlock', instance.component);&quot;,&quot;input&quot;:true,&quot;type&quot;:&quot;button&quot;,&quot;isResetData&quot;:false}]}]],&quot;numRows&quot;:1,&quot;numCols&quot;:1,&quot;reorder&quot;:false}]" FormLayoutGuid="c0628d20-3853-4fb1-8ad1-59fa22fa4634" GenerateInputFields="False" sap2010:WorkflowViewState.IdRef="CreateFormTask_1" Outcome="Notify" StartCriteria="TaskCreated" TaskPriority="Medium" TaskTimerEnabled="False" UserNameOrEmail="reviewer@example.com">
+                  <upaf:CreateFormTask.TaskTitle>
+                    <InArgument x:TypeArguments="x:String">
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_6">"Record the review outcome: " + taskFields["accountTitle"]</CSharpValue>
+                    </InArgument>
+                  </upaf:CreateFormTask.TaskTitle>
+                  <upaf:CreateFormTask.AssignmentCriteria>
+                    <upat:Criteria Description="SingleUserDescription" Id="SingleUser" Name="Activity_AssignTasks_AssignmentCriteria_SingleUserName" />
+                  </upaf:CreateFormTask.AssignmentCriteria>
+                  <upaf:CreateFormTask.FormData>
+                    <InArgument x:TypeArguments="x:String" x:Key="accountTitle">
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_7">taskFields["accountTitle"]</CSharpValue>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="tierLine">
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_8">taskFields["tierLine"]</CSharpValue>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="reviewTrigger">
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_9">taskFields["reviewTrigger"]</CSharpValue>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="reviewCall">
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_10">taskFields["reviewCall"]</CSharpValue>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="changeSummary">
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_11">taskFields["changeSummary"]</CSharpValue>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="problems">
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_12">problems</CSharpValue>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="todo1">
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_13">taskFields["todo1"]</CSharpValue>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="todo2">
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_14">taskFields["todo2"]</CSharpValue>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="todo3">
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_15">taskFields["todo3"]</CSharpValue>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="todo4">
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_16">taskFields["todo4"]</CSharpValue>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="todo5">
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_17">taskFields["todo5"]</CSharpValue>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="todo6">
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_18">taskFields["todo6"]</CSharpValue>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="agreedAction">
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_56">formJson == null ? "" : ((string)JObject.Parse(formJson)["agreedAction"] ?? "")</CSharpValue>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="owner">
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_57">formJson == null ? "" : ((string)JObject.Parse(formJson)["owner"] ?? "")</CSharpValue>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="dueDate">
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_58">formJson == null ? "" : ((string)JObject.Parse(formJson)["dueDate"] ?? "")</CSharpValue>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="signedOffBy">
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_59">formJson == null ? "" : ((string)JObject.Parse(formJson)["signedOffBy"] ?? "")</CSharpValue>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="directorNotes">
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_60">formJson == null ? "" : ((string)JObject.Parse(formJson)["directorNotes"] ?? "")</CSharpValue>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="nextSteps">
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_61">formJson == null ? "" : ((string)JObject.Parse(formJson)["nextSteps"] ?? "")</CSharpValue>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:Boolean" x:Key="done1">
+                      <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_62">formJson != null &amp;&amp; (bool?)JObject.Parse(formJson)["done1"] == true</CSharpValue>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:Boolean" x:Key="done2">
+                      <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_63">formJson != null &amp;&amp; (bool?)JObject.Parse(formJson)["done2"] == true</CSharpValue>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:Boolean" x:Key="done3">
+                      <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_64">formJson != null &amp;&amp; (bool?)JObject.Parse(formJson)["done3"] == true</CSharpValue>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:Boolean" x:Key="done4">
+                      <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_65">formJson != null &amp;&amp; (bool?)JObject.Parse(formJson)["done4"] == true</CSharpValue>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:Boolean" x:Key="done5">
+                      <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_66">formJson != null &amp;&amp; (bool?)JObject.Parse(formJson)["done5"] == true</CSharpValue>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:Boolean" x:Key="done6">
+                      <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_67">formJson != null &amp;&amp; (bool?)JObject.Parse(formJson)["done6"] == true</CSharpValue>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="fromNotes">
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_72">formJson == null ? "" : ((string)JObject.Parse(formJson)["fromNotes"] ?? "")</CSharpValue>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="touchType">
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_73">formJson == null ? "" : ((string)JObject.Parse(formJson)["touchType"] ?? "")</CSharpValue>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="promises">
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_74">formJson == null ? "" : ((string)JObject.Parse(formJson)["promises"] ?? "")</CSharpValue>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="fixes">
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_75">formJson == null ? "" : ((string)JObject.Parse(formJson)["fixes"] ?? "")</CSharpValue>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="successCheck">
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_76">formJson == null ? "" : ((string)JObject.Parse(formJson)["successCheck"] ?? "")</CSharpValue>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="followUpEmail">
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_77">formJson == null ? "" : ((string)JObject.Parse(formJson)["followUpEmail"] ?? "")</CSharpValue>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:Boolean" x:Key="sendFollowUp">
+                      <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_78">formJson == null || (bool?)JObject.Parse(formJson)["sendFollowUp"] != false</CSharpValue>
+                    </InArgument>
+                  </upaf:CreateFormTask.FormData>
+                  <upaf:CreateFormTask.ReassignCriteria>
+                    <upat:Criteria Description="SingleUserDescription" Id="SingleUser" Name="Activity_AssignTasks_AssignmentCriteria_SingleUserName" />
+                  </upaf:CreateFormTask.ReassignCriteria>
+                  <upaf:CreateFormTask.TaskOutput>
+                    <OutArgument x:TypeArguments="upaf:FormTaskData">
+                      <CSharpReference x:TypeArguments="upaf:FormTaskData" sap2010:WorkflowViewState.IdRef="CSharpReference`1_4">outcomeTask</CSharpReference>
+                    </OutArgument>
+                  </upaf:CreateFormTask.TaskOutput>
+                </upaf:CreateFormTask>
+                <upaf:WaitForFormTaskAndResume StatusMessage="{x:Null}" TimeoutMs="{x:Null}" WaitItemDataObject="{x:Null}" DisplayName="Wait for the director to record the outcome" sap2010:WorkflowViewState.IdRef="WaitForFormTaskAndResume_1">
+                  <upaf:WaitForFormTaskAndResume.TaskAction>
+                    <OutArgument x:TypeArguments="x:String">
+                      <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_5">taskAction</CSharpReference>
+                    </OutArgument>
+                  </upaf:WaitForFormTaskAndResume.TaskAction>
+                  <upaf:WaitForFormTaskAndResume.TaskInput>
+                    <InArgument x:TypeArguments="upaf:FormTaskData">
+                      <CSharpValue x:TypeArguments="upaf:FormTaskData" sap2010:WorkflowViewState.IdRef="CSharpValue`1_19">outcomeTask</CSharpValue>
+                    </InArgument>
+                  </upaf:WaitForFormTaskAndResume.TaskInput>
+                  <upaf:WaitForFormTaskAndResume.TaskOutput>
+                    <OutArgument x:TypeArguments="upaf:FormTaskData">
+                      <CSharpReference x:TypeArguments="upaf:FormTaskData" sap2010:WorkflowViewState.IdRef="CSharpReference`1_6">completedTask</CSharpReference>
+                    </OutArgument>
+                  </upaf:WaitForFormTaskAndResume.TaskOutput>
+                </upaf:WaitForFormTaskAndResume>
+                <Assign DisplayName="Read the form's answers" sap2010:WorkflowViewState.IdRef="Assign_1">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">
+                      <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_7">formJson</CSharpReference>
+                    </OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_20">JsonConvert.SerializeObject(completedTask.Data)</CSharpValue>
+                    </InArgument>
+                  </Assign.Value>
+                </Assign>
+                <ui:InvokeWorkflowFile DisplayName="Record the outcome (RecordReviewOutcome.cs)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="RecordReviewOutcome.cs">
+                  <ui:InvokeWorkflowFile.Arguments>
+                    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="taskFields">
+                      <CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:String)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_21">taskFields</CSharpValue>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="formDataJson">
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_22">formJson</CSharpValue>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="taskId">
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_23">completedTask.Id.ToString()</CSharpValue>
+                    </InArgument>
+                    <OutArgument x:TypeArguments="x:String" x:Key="problems">
+                      <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_8">problems</CSharpReference>
+                    </OutArgument>
+                    <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="registerFields">
+                      <CSharpReference x:TypeArguments="scg:Dictionary(x:String, x:String)" sap2010:WorkflowViewState.IdRef="CSharpReference`1_9">registerFields</CSharpReference>
+                    </OutArgument>
+                  </ui:InvokeWorkflowFile.Arguments>
+                </ui:InvokeWorkflowFile>
+              </Sequence>
+            </ui:InterruptibleDoWhile.Body>
+            <ui:InterruptibleDoWhile.Condition>
+              <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_24">problems != ""</CSharpValue>
+            </ui:InterruptibleDoWhile.Condition>
+          </ui:InterruptibleDoWhile>
+          <If DisplayName="If the outcome is complete and the register record exists" sap2010:WorkflowViewState.IdRef="If_2">
+            <If.Condition>
+              <InArgument x:TypeArguments="x:Boolean">
+                <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_43">problems == "" &amp;&amp; registerRecordId != Guid.Empty</CSharpValue>
+              </InArgument>
+            </If.Condition>
+            <If.Then>
+              <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                <TryCatch DisplayName="Close the register record (Data Fabric ReviewRecord)" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+                  <TryCatch.Try>
+                    <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                      <uda:UpdateEntityRecord x:TypeArguments="local:ReviewRecord" OutputEntity="{x:Null}" VisibleDynamicPropertiesInfo="{x:Null}" ContinueOnError="False" DisplayName="Update ReviewRecord: outcome recorded" EntityId="0af48b65-3ae0-f111-91f2-000d3ab0541e" ExpansionDepth="2" sap2010:WorkflowViewState.IdRef="UpdateEntityRecord_1" TimeoutInMs="30000">
+                        <uda:UpdateEntityRecord.RecordId>
+                          <InArgument x:TypeArguments="s:Guid">
+                            <CSharpValue x:TypeArguments="s:Guid" sap2010:WorkflowViewState.IdRef="CSharpValue`1_44">registerRecordId</CSharpValue>
+                          </InArgument>
+                        </uda:UpdateEntityRecord.RecordId>
+                        <uda:UpdateEntityRecord.IsInRecordView>
+                          <InArgument x:TypeArguments="x:Boolean">
+                            <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_45">false</CSharpValue>
+                          </InArgument>
+                        </uda:UpdateEntityRecord.IsInRecordView>
+                        <uda:UpdateEntityRecord.InputEntityInFieldView>
+                          <InArgument x:TypeArguments="local:ReviewRecord">
+                            <CSharpValue x:TypeArguments="local:ReviewRecord" sap2010:WorkflowViewState.IdRef="CSharpValue`1_46">new research_copilot.ReviewRecord { checklist = registerFields["checklist"], reviewStatus = registerFields["reviewStatus"], agreedAction = registerFields["agreedAction"], owner = registerFields["owner"], dueDate = registerFields["dueDate"], signedOffBy = registerFields["signedOffBy"], directorNote = registerFields["directorNote"], taskId = registerFields["taskId"] }</CSharpValue>
+                          </InArgument>
+                        </uda:UpdateEntityRecord.InputEntityInFieldView>
+                        <uda:UpdateEntityRecord.State>
+                          <udam:RecordState IsInRecordView="False" RequiredFieldCount="0">
+                            <udam:RecordState.SelectedFields>
+                              <scg:List x:TypeArguments="udam:DynamicEntityField">
+                                <udam:DynamicEntityField Id="1ef48b65-3ae0-f111-91f2-000d3ab0541e" IsRequired="False" Name="checklist">
+                                  <udam:DynamicEntityField.ArgumentValue>
+                                    <InArgument x:TypeArguments="x:String">
+                                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_47">registerFields["checklist"]</CSharpValue>
+                                    </InArgument>
+                                  </udam:DynamicEntityField.ArgumentValue>
+                                </udam:DynamicEntityField>
+                                <udam:DynamicEntityField Id="1ff48b65-3ae0-f111-91f2-000d3ab0541e" IsRequired="False" Name="reviewStatus">
+                                  <udam:DynamicEntityField.ArgumentValue>
+                                    <InArgument x:TypeArguments="x:String">
+                                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_48">registerFields["reviewStatus"]</CSharpValue>
+                                    </InArgument>
+                                  </udam:DynamicEntityField.ArgumentValue>
+                                </udam:DynamicEntityField>
+                                <udam:DynamicEntityField Id="21f48b65-3ae0-f111-91f2-000d3ab0541e" IsRequired="False" Name="agreedAction">
+                                  <udam:DynamicEntityField.ArgumentValue>
+                                    <InArgument x:TypeArguments="x:String">
+                                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_49">registerFields["agreedAction"]</CSharpValue>
+                                    </InArgument>
+                                  </udam:DynamicEntityField.ArgumentValue>
+                                </udam:DynamicEntityField>
+                                <udam:DynamicEntityField Id="22f48b65-3ae0-f111-91f2-000d3ab0541e" IsRequired="False" Name="owner">
+                                  <udam:DynamicEntityField.ArgumentValue>
+                                    <InArgument x:TypeArguments="x:String">
+                                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_50">registerFields["owner"]</CSharpValue>
+                                    </InArgument>
+                                  </udam:DynamicEntityField.ArgumentValue>
+                                </udam:DynamicEntityField>
+                                <udam:DynamicEntityField Id="23f48b65-3ae0-f111-91f2-000d3ab0541e" IsRequired="False" Name="dueDate">
+                                  <udam:DynamicEntityField.ArgumentValue>
+                                    <InArgument x:TypeArguments="x:String">
+                                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_51">registerFields["dueDate"]</CSharpValue>
+                                    </InArgument>
+                                  </udam:DynamicEntityField.ArgumentValue>
+                                </udam:DynamicEntityField>
+                                <udam:DynamicEntityField Id="24f48b65-3ae0-f111-91f2-000d3ab0541e" IsRequired="False" Name="signedOffBy">
+                                  <udam:DynamicEntityField.ArgumentValue>
+                                    <InArgument x:TypeArguments="x:String">
+                                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_52">registerFields["signedOffBy"]</CSharpValue>
+                                    </InArgument>
+                                  </udam:DynamicEntityField.ArgumentValue>
+                                </udam:DynamicEntityField>
+                                <udam:DynamicEntityField Id="25f48b65-3ae0-f111-91f2-000d3ab0541e" IsRequired="False" Name="directorNote">
+                                  <udam:DynamicEntityField.ArgumentValue>
+                                    <InArgument x:TypeArguments="x:String">
+                                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_53">registerFields["directorNote"]</CSharpValue>
+                                    </InArgument>
+                                  </udam:DynamicEntityField.ArgumentValue>
+                                </udam:DynamicEntityField>
+                                <udam:DynamicEntityField Id="26f48b65-3ae0-f111-91f2-000d3ab0541e" IsRequired="False" Name="taskId">
+                                  <udam:DynamicEntityField.ArgumentValue>
+                                    <InArgument x:TypeArguments="x:String">
+                                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_54">registerFields["taskId"]</CSharpValue>
+                                    </InArgument>
+                                  </udam:DynamicEntityField.ArgumentValue>
+                                </udam:DynamicEntityField>
+                              </scg:List>
+                            </udam:RecordState.SelectedFields>
+                          </udam:RecordState>
+                        </uda:UpdateEntityRecord.State>
+                      </uda:UpdateEntityRecord>
+                    </Sequence>
+                  </TryCatch.Try>
+                  <TryCatch.Catches>
+                    <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_2">
+                      <ActivityAction x:TypeArguments="s:Exception">
+                        <ActivityAction.Argument>
+                          <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                        </ActivityAction.Argument>
+                        <Sequence DisplayName="Catch" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                          <ui:LogMessage DisplayName="Log: register record not updated" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Warn">
+                            <ui:LogMessage.Message>
+                              <InArgument x:TypeArguments="x:Object">
+                                <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_55">"Data Fabric ReviewRecord not updated (register.json has the outcome): " + exception.Message</CSharpValue>
+                              </InArgument>
+                            </ui:LogMessage.Message>
+                          </ui:LogMessage>
+                        </Sequence>
+                      </ActivityAction>
+                    </Catch>
+                  </TryCatch.Catches>
+                </TryCatch>
+              </Sequence>
+            </If.Then>
+          </If>
+          <ui:LogMessage DisplayName="Log the recorded outcome" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info">
+            <ui:LogMessage.Message>
+              <InArgument x:TypeArguments="x:Object">
+                <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_25">problems == "" ? taskFields["accountTitle"] + ": outcome recorded (" + registerFields["agreedAction"] + ")." : taskFields["accountTitle"] + ": the outcome is still incomplete after 3 forms: " + problems</CSharpValue>
+              </InArgument>
+            </ui:LogMessage.Message>
+          </ui:LogMessage>
+        </Sequence>
+      </If.Then>
+    </If>
+  </Sequence>
+</Activity>

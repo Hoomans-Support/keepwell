@@ -1,0 +1,26 @@
+{
+  "survey": "Account Risk Review - account manager questionnaire v2",
+  "submittedAt": "2026-11-19T09:16:25.555Z",
+  "outcome": "COMPLETE",
+  "path": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A7"
+  ],
+  "answers": {
+    "H1": 10,
+    "H2": 406,
+    "H3": 0,
+    "H4": 0,
+    "H5": 2,
+    "A1": 1,
+    "A2": 2,
+    "A3": 2,
+    "A4": 4
+  },
+  "account": "ENT-2050",
+  "team": "ACCOUNT MANAGER",
+  "respondent": "Sari Wulandari"
+}

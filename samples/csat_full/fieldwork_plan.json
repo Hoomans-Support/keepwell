@@ -1,0 +1,46 @@
+{
+  "_note": "The researcher's fieldwork plan for the full CSAT sample. Mirrors the sample plan written in the QRE header. Edited by hand like approval.json.",
+  "surveyName": "Mobile Customer Satisfaction Tracker",
+  "targetN": 300,
+  "minTotal": 100,
+  "gatePercent": 25,
+  "indicativeBelow": 30,
+  "quotas": [
+    {
+      "name": "Region",
+      "variable": "S4",
+      "cells": [
+        { "label": "Java", "codes": [1, 2, 3, 4, 5, 6], "target": 180 },
+        { "label": "Sumatra", "codes": [8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "target": 90 },
+        { "label": "Bali", "codes": [7], "target": 30 }
+      ]
+    },
+    {
+      "name": "Plan type",
+      "variable": "S11",
+      "cells": [
+        { "label": "Prepaid", "codes": [1], "target": 225 },
+        { "label": "Postpaid", "codes": [2], "target": 75, "minimum": true }
+      ]
+    },
+    {
+      "name": "Operator group",
+      "variable": "S10",
+      "cells": [
+        { "label": "Telkomsel group", "codes": [1, 2], "target": 80, "minimum": true },
+        { "label": "Indosat Ooredoo Hutchison", "codes": [3, 4], "target": 80, "minimum": true },
+        { "label": "XLSmart", "codes": [5, 6, 7], "target": 80, "minimum": true }
+      ]
+    }
+  ],
+  "statMenu": [
+    { "id": "nps", "label": "Net Promoter Score", "kind": "nps", "question": "B3" },
+    { "id": "sat_top2", "label": "Overall satisfied (top 2 box)", "kind": "share", "question": "B1", "codes": [4, 5] },
+    { "id": "value_top2", "label": "Satisfied with value for money (top 2 box)", "kind": "share", "question": "B7", "codes": [4, 5] },
+    { "id": "network_top2", "label": "Satisfied with network quality (top 2 box)", "kind": "share", "question": "D1", "codes": [4, 5] },
+    { "id": "speed_top2", "label": "Satisfied with data speed (top 2 box)", "kind": "share", "question": "E1", "codes": [4, 5] },
+    { "id": "switch_likely", "label": "Likely to switch provider in 6 months (top 2 box)", "kind": "share", "question": "I1", "codes": [4, 5] },
+    { "id": "contacted_cs", "label": "Contacted customer service in last 6 months", "kind": "share", "question": "H1", "codes": [1] },
+    { "id": "app_users", "label": "Use the provider's mobile app", "kind": "share", "question": "F19", "codes": [1, 2] }
+  ]
+}

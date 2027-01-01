@@ -1,0 +1,33 @@
+{
+  "survey": "Account Risk Review - account manager questionnaire v2",
+  "submittedAt": "2026-11-19T10:48:02.913Z",
+  "outcome": "COMPLETE",
+  "path": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A8",
+    "A9",
+    "S1",
+    "A7"
+  ],
+  "answers": {
+    "H1": 11,
+    "H2": 72,
+    "H3": 2,
+    "H4": 1,
+    "H5": 2,
+    "A1": 2,
+    "A2": 2,
+    "A3": 2,
+    "A4": 4,
+    "A5": 2,
+    "A8": 2,
+    "S1": 4
+  },
+  "account": "ENT-2051",
+  "team": "ACCOUNT MANAGER",
+  "respondent": "Dewi Lestari"
+}

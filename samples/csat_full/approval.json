@@ -1,0 +1,164 @@
+{
+  "_note": "Stand-in for the researcher review form (full CSAT sample v4).",
+  "approvedBy": "Researcher (demo)",
+  "approved": true,
+  "launchApproved": false,
+  "resolutions": [
+    {
+      "question": "A2",
+      "kind": "unrecognised-validation",
+      "setValidation": "maximum 250 characters"
+    },
+    {
+      "question": "S9",
+      "kind": "ambiguous-routing",
+      "setRouting": [
+        "IF S9 INCLUDES 9 THEN STOP RECRUITMENT",
+        "ELSE GO TO S10"
+      ]
+    },
+    {
+      "question": "S9",
+      "kind": "condition-on-multi",
+      "setRouting": [
+        "IF S9 INCLUDES 9 THEN STOP RECRUITMENT",
+        "ELSE GO TO S10"
+      ]
+    },
+    {
+      "question": "S10",
+      "kind": "carry-forward-list",
+      "setOptions": [
+        "Telkomsel (Prabayar, Halo)",
+        "by.U",
+        "IM3",
+        "Tri (3)",
+        "XL (XL Prepaid, XL Prioritas)",
+        "AXIS",
+        "Smartfren",
+        "Other (please specify)"
+      ]
+    },
+    {
+      "question": "D3",
+      "kind": "condition-on-multi",
+      "setRouting": [
+        "IF D2 INCLUDES 7 AND D3 INCLUDES 8 THEN GO TO D5",
+        "IF D2 INCLUDES 7 AND D3 INCLUDES 9 THEN GO TO D5",
+        "ELSE GO TO D4"
+      ]
+    },
+    {
+      "question": "G1",
+      "kind": "condition-on-multi",
+      "setRouting": [
+        "IF G1 INCLUDES 14 THEN GO TO G4",
+        "ELSE GO TO G2"
+      ]
+    },
+    {
+      "question": "G2",
+      "kind": "carry-forward-list",
+      "setOptions": [
+        "Bonus quota for specific apps (e.g. TikTok, YouTube or games)",
+        "Free or discounted video or music streaming subscription",
+        "Free or discounted AI app subscription",
+        "Loyalty points or rewards",
+        "Unused quota carried over to the next period",
+        "Unlimited quota at night or at weekends",
+        "Free calls or SMS to the same network",
+        "Cashback or e-wallet vouchers",
+        "Free cloud storage",
+        "Discounts at partner shops or restaurants",
+        "Phone or device protection",
+        "Discount on home internet from the same company",
+        "Other (please specify)",
+        "None of them [EXCL]"
+      ]
+    },
+    {
+      "question": "G5",
+      "kind": "carry-forward-list",
+      "setOptions": [
+        "Bonus quota for specific apps (e.g. TikTok, YouTube or games)",
+        "Free or discounted video or music streaming subscription",
+        "Free or discounted AI app subscription",
+        "Loyalty points or rewards",
+        "Unused quota carried over to the next period",
+        "Unlimited quota at night or at weekends",
+        "Free calls or SMS to the same network",
+        "Cashback or e-wallet vouchers",
+        "Free cloud storage",
+        "Discounts at partner shops or restaurants",
+        "Phone or device protection",
+        "Discount on home internet from the same company",
+        "Other (please specify)",
+        "None [EXCL]"
+      ]
+    },
+    {
+      "question": "J1",
+      "kind": "carry-forward-list",
+      "setOptions": [
+        "Telkomsel (Prabayar, Halo)",
+        "by.U",
+        "IM3",
+        "Tri (3)",
+        "XL (XL Prepaid, XL Prioritas)",
+        "AXIS",
+        "Smartfren",
+        "None of these [EXCL]"
+      ]
+    },
+    {
+      "question": "J2",
+      "kind": "carry-forward-list",
+      "setOptions": [
+        "Telkomsel (Prabayar, Halo)",
+        "by.U",
+        "IM3",
+        "Tri (3)",
+        "XL (XL Prepaid, XL Prioritas)",
+        "AXIS",
+        "Smartfren"
+      ]
+    },
+    {
+      "question": "J4",
+      "kind": "ambiguous-routing",
+      "ignore": true
+    },
+    {
+      "question": "D5",
+      "kind": "condition-on-multi",
+      "setOptions": [
+        "Signal strength indoors",
+        "Signal strength outdoors",
+        "Quality of voice calls [HIDE IF D3 INCLUDES 9]"
+      ]
+    },
+    {
+      "question": "J6",
+      "kind": "ambiguous-routing",
+      "setRouting": [
+        "IF J6 INCLUDES 9 THEN GO TO K1",
+        "ELSE GO TO J7"
+      ]
+    },
+    {
+      "question": "J3",
+      "kind": "carry-forward-list",
+      "exclude": true
+    },
+    {
+      "question": "J4",
+      "kind": "carry-forward-list",
+      "exclude": true
+    },
+    {
+      "question": "J5",
+      "kind": "carry-forward-list",
+      "exclude": true
+    }
+  ]
+}

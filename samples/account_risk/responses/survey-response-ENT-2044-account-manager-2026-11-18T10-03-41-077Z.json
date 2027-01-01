@@ -1,0 +1,42 @@
+{
+  "survey": "Account Risk Review - account manager questionnaire v3",
+  "submittedAt": "2026-11-18T10:03:41.077Z",
+  "outcome": "COMPLETE",
+  "path": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "L1",
+    "L2",
+    "L3",
+    "A8",
+    "A9",
+    "S1",
+    "A7"
+  ],
+  "answers": {
+    "H1": 4,
+    "H2": -19,
+    "H3": 2,
+    "H4": 2,
+    "H5": 2,
+    "A1": 3,
+    "A2": 3,
+    "A3": 3,
+    "A4": 2,
+    "A5": 4,
+    "A8": 5,
+    "A9": "They are still being billed at the old rate and say nobody from the account team has replied for three weeks.",
+    "S1": 3,
+    "L1": 4,
+    "L2": [
+      5
+    ],
+    "L3": "Waiting for billing to fix the old-rate invoices before I call them.\nNot sure who signs on their side since their restructure."
+  },
+  "account": "ENT-2044",
+  "team": "ACCOUNT MANAGER",
+  "respondent": "Dewi Lestari"
+}

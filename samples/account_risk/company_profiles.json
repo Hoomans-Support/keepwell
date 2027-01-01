@@ -1,0 +1,16 @@
+{
+  "about": "Company profiles for the dashboard's Accounts register (director and three years of revenue). Every company is fictional and all figures are invented demo data. ENT-2048 is not in Arunika Accounts, so nothing is recorded. Revenue, EBIT (ebitB) and total liabilities (liabilitiesB) are in IDR billions.",
+  "profiles": [
+    { "accountId": "ENT-2041", "director": "Rina Kartikasari", "revenueB": { "2023": 1180.0, "2024": 1365.0, "2025": 1402.0 }, "ebitB": { "2023": 165.0, "2024": 205.0, "2025": 218.0 }, "liabilitiesB": { "2023": 610.0, "2024": 680.0, "2025": 705.0 }, "source": "demo" },
+    { "accountId": "ENT-2042", "director": "Budi Prasetyo", "revenueB": { "2023": 2640.0, "2024": 2710.0, "2025": 2895.0 }, "ebitB": { "2023": 290.0, "2024": 305.0, "2025": 340.0 }, "liabilitiesB": { "2023": 1720.0, "2024": 1760.0, "2025": 1810.0 }, "source": "demo" },
+    { "accountId": "ENT-2043", "director": "Yohanes Simanjuntak", "revenueB": { "2023": 3120.0, "2024": 3045.0, "2025": 2880.0 }, "ebitB": { "2023": 405.0, "2024": 350.0, "2025": 275.0 }, "liabilitiesB": { "2023": 2150.0, "2024": 2290.0, "2025": 2410.0 }, "source": "demo" },
+    { "accountId": "ENT-2044", "director": "Hendra Gunadi", "revenueB": { "2023": 905.0, "2024": 842.0, "2025": 768.0 }, "ebitB": { "2023": 112.0, "2024": 88.0, "2025": 66.0 }, "liabilitiesB": { "2023": 520.0, "2024": 575.0, "2025": 640.0 }, "source": "demo" },
+    { "accountId": "ENT-2045", "director": "Maya Anggraini", "revenueB": { "2023": 610.0, "2024": 688.0, "2025": 745.0 }, "ebitB": { "2023": 74.0, "2024": 92.0, "2025": 104.0 }, "liabilitiesB": { "2023": 260.0, "2024": 285.0, "2025": 300.0 }, "source": "demo" },
+    { "accountId": "ENT-2046", "director": "Fajar Nugroho", "revenueB": { "2023": 6420.0, "2024": 6880.0, "2025": 7150.0 }, "ebitB": { "2023": 1090.0, "2024": 1205.0, "2025": 1270.0 }, "liabilitiesB": { "2023": 3150.0, "2024": 3320.0, "2025": 3410.0 }, "source": "demo" },
+    { "accountId": "ENT-2047", "director": "Teguh Wirawan", "revenueB": { "2023": 4850.0, "2024": 5320.0, "2025": 4960.0 }, "ebitB": { "2023": 680.0, "2024": 790.0, "2025": 640.0 }, "liabilitiesB": { "2023": 2710.0, "2024": 2980.0, "2025": 3050.0 }, "source": "demo" },
+    { "accountId": "ENT-2049", "director": "Clara Setiawati", "revenueB": { "2023": 312.0, "2024": 455.0, "2025": 590.0 }, "ebitB": { "2023": 28.0, "2024": 52.0, "2025": 79.0 }, "liabilitiesB": { "2023": 245.0, "2024": 330.0, "2025": 405.0 }, "source": "demo" },
+    { "accountId": "ENT-2050", "director": "Nadia Puspita", "revenueB": { "2023": 1480.0, "2024": 1535.0, "2025": 1590.0 }, "ebitB": { "2023": 296.0, "2024": 312.0, "2025": 330.0 }, "liabilitiesB": { "2023": 890.0, "2024": 905.0, "2025": 915.0 }, "source": "demo" },
+    { "accountId": "ENT-2051", "director": "Darmawan Putra", "revenueB": { "2023": 1760.0, "2024": 1690.0, "2025": 1815.0 }, "ebitB": { "2023": 240.0, "2024": 215.0, "2025": 252.0 }, "liabilitiesB": { "2023": 830.0, "2024": 815.0, "2025": 850.0 }, "source": "demo" },
+    { "accountId": "ENT-2052", "director": "Arif Setiadi", "revenueB": { "2023": 980.0, "2024": 1040.0, "2025": 1105.0 }, "ebitB": { "2023": 137.0, "2024": 150.0, "2025": 163.0 }, "liabilitiesB": { "2023": 455.0, "2024": 470.0, "2025": 480.0 }, "source": "demo" }
+  ]
+}

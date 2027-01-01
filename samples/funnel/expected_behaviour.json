@@ -1,0 +1,25 @@
+{
+  "_note": "Hand-authored from funnel_qre.docx, independent of the parser. Ground-truths the generic ROUTING/TERMINATE mechanism across a multi-gate brand funnel (aware -> considered -> tried -> used), proving a drop-off works at every gate, not only at the top of the questionnaire.",
+  "qre": "funnel_qre.docx",
+  "supportedTypes": ["NUMERIC", "SINGLE", "MULTI", "OPEN"],
+  "expectedParserFlags": [],
+  "researcherResolutions": [],
+  "routeCases": [
+    { "id": "F1", "name": "Not aware: funnel ends at gate 1",
+      "answers": { "Q1": 2 },
+      "expectedPath": ["Q1"], "expectedOutcome": "TERMINATE" },
+    { "id": "F2", "name": "Aware but never considered: funnel ends at gate 2",
+      "answers": { "Q1": 1, "Q2": 2 },
+      "expectedPath": ["Q1", "Q2"], "expectedOutcome": "TERMINATE" },
+    { "id": "F3", "name": "Considered but never tried: funnel ends at gate 3",
+      "answers": { "Q1": 1, "Q2": 1, "Q3": 2 },
+      "expectedPath": ["Q1", "Q2", "Q3"], "expectedOutcome": "TERMINATE" },
+    { "id": "F4", "name": "Tried and currently using: completes the full funnel",
+      "answers": { "Q1": 1, "Q2": 1, "Q3": 1, "Q4": 1 },
+      "expectedPath": ["Q1", "Q2", "Q3", "Q4"], "expectedOutcome": "COMPLETE" },
+    { "id": "F5", "name": "Tried but lapsed: completes the full funnel with a negative last answer",
+      "answers": { "Q1": 1, "Q2": 1, "Q3": 1, "Q4": 2 },
+      "expectedPath": ["Q1", "Q2", "Q3", "Q4"], "expectedOutcome": "COMPLETE" }
+  ],
+  "validationCases": []
+}

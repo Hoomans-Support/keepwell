@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="zca9RyyeIkyNX0KYD4peww" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" DesignTimeRectangle="844, 316, 992, 208" DesignTimeScaleFactor="1.75" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='outcome' tag='DIV' /&gt;" Guid="1bd6d9b2-47ba-4541-8995-6b307f642540" ScopeSelectorArgument="&lt;html app='chrome.exe' title='*Mobile Data Experience Survey - QRE*' url='file:///D:*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
+      <TargetAnchorable.Anchors>
+        <scg:List x:TypeArguments="ITarget" Capacity="0" />
+      </TargetAnchorable.Anchors>
+      <imageRef attrName="InformativeScreenshot" originalValue="13c5273f69c04168ab207a1be7324e45.jpg" xmlns="">07CbNmEMHEE-8Bo936HbFhA</imageRef>
+    </TargetAnchorable>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

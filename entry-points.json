@@ -1,0 +1,293 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "entryPoints": [
+    {
+      "filePath": "DiagScreenSpeed.cs",
+      "uniqueId": "e7f9a1b3-5c6d-4e8f-a012-3b4c5d6e7f85",
+      "type": "process",
+      "input": {
+        "type": "object",
+        "properties": {
+          "where": {
+            "type": "string",
+            "x-default-expression": "\"cli\"",
+            "default": "cli"
+          },
+          "rounds": {
+            "type": "integer",
+            "minimum": -2147483648,
+            "maximum": 2147483647,
+            "x-default-expression": "3",
+            "default": 3
+          }
+        },
+        "required": [
+          "where",
+          "rounds"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "Output": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "filePath": "Main.xaml",
+      "uniqueId": "499f0f19-1af9-41cd-a33c-1c5cf92c8bf0",
+      "type": "process"
+    },
+    {
+      "filePath": "ProcessAccountReview.xaml",
+      "uniqueId": "8a3f6c21-4d7e-4b9a-9e12-5c0d7f3b2a41",
+      "type": "process",
+      "input": {
+        "type": "object",
+        "properties": {
+          "in_DryRun": {
+            "type": "boolean"
+          },
+          "in_ChaseAfterMinutes": {
+            "type": "integer",
+            "minimum": -2147483648,
+            "maximum": 2147483647
+          },
+          "in_ResponsesDir": {
+            "type": "string"
+          },
+          "in_NotesWaitMinutes": {
+            "type": "integer",
+            "minimum": -2147483648,
+            "maximum": 2147483647
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "filePath": "RunComplaintWatch.cs",
+      "uniqueId": "c9d2e4f6-8a1b-4c3d-b5e7-2f6a9c0d1e63",
+      "type": "process",
+      "input": {
+        "type": "object",
+        "properties": {
+          "lastReviewQueuePath": {
+            "type": "string",
+            "x-default-expression": "\"samples/account_risk/review_queue_demo.json\"",
+            "default": "samples/account_risk/review_queue_demo.json"
+          },
+          "responsesDir": {
+            "type": "string",
+            "x-default-expression": "\"samples/account_risk/responses\"",
+            "default": "samples/account_risk/responses"
+          },
+          "reviewQueuePath": {
+            "type": "string",
+            "x-default-expression": "\"output/account_risk/review_queue.json\"",
+            "default": "output/account_risk/review_queue.json"
+          },
+          "seenPath": {
+            "type": "string",
+            "x-default-expression": "\"output/account_risk/complaints_seen.json\"",
+            "default": "output/account_risk/complaints_seen.json"
+          },
+          "watchMinutes": {
+            "type": "integer",
+            "minimum": -2147483648,
+            "maximum": 2147483647,
+            "x-default-expression": "0",
+            "default": 0
+          },
+          "checkEverySeconds": {
+            "type": "integer",
+            "minimum": -2147483648,
+            "maximum": 2147483647,
+            "x-default-expression": "30",
+            "default": 30
+          },
+          "outputDir": {
+            "type": "string",
+            "x-default-expression": "\"output/account_risk\"",
+            "default": "output/account_risk"
+          },
+          "toQueue": {
+            "type": "boolean",
+            "x-default-expression": "false",
+            "default": false
+          }
+        },
+        "required": [
+          "lastReviewQueuePath",
+          "responsesDir",
+          "reviewQueuePath",
+          "seenPath",
+          "watchMinutes",
+          "checkEverySeconds",
+          "outputDir",
+          "toQueue"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "Output": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "filePath": "RunDashboard.cs",
+      "uniqueId": "d4e6f8a1-3b5c-4d7e-9f20-1a3c5e7b9d74",
+      "type": "process",
+      "input": {
+        "type": "object",
+        "properties": {
+          "queuePath": {
+            "type": "string",
+            "x-default-expression": "\"samples/account_risk/review_queue_demo.json\"",
+            "default": "samples/account_risk/review_queue_demo.json"
+          },
+          "responsesDir": {
+            "type": "string",
+            "x-default-expression": "\"samples/account_risk/responses\"",
+            "default": "samples/account_risk/responses"
+          },
+          "outputPath": {
+            "type": "string",
+            "x-default-expression": "\"output/account_risk/dashboard.html\"",
+            "default": "output/account_risk/dashboard.html"
+          },
+          "openWhenDone": {
+            "type": "boolean",
+            "x-default-expression": "false",
+            "default": false
+          }
+        },
+        "required": [
+          "queuePath",
+          "responsesDir",
+          "outputPath",
+          "openWhenDone"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "Output": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "filePath": "RunPipeline.cs",
+      "uniqueId": "3d8e2b7a-5f40-4c19-8b6e-2a9c1f7d4e10",
+      "type": "process",
+      "input": {
+        "type": "object",
+        "properties": {
+          "qrePath": {
+            "type": "string",
+            "x-default-expression": "\"samples/sample_qre.docx\"",
+            "default": "samples/sample_qre.docx"
+          },
+          "expectedPath": {
+            "type": "string",
+            "x-default-expression": "\"samples/expected_behaviour.json\"",
+            "default": "samples/expected_behaviour.json"
+          },
+          "approvalPath": {
+            "type": "string",
+            "x-default-expression": "\"samples/approval.json\"",
+            "default": "samples/approval.json"
+          },
+          "outputDir": {
+            "type": "string",
+            "x-default-expression": "\"output\"",
+            "default": "output"
+          },
+          "fieldworkPlanPath": {
+            "type": "string",
+            "x-default-expression": "\"\"",
+            "default": ""
+          }
+        },
+        "required": [
+          "qrePath",
+          "expectedPath",
+          "approvalPath",
+          "outputDir",
+          "fieldworkPlanPath"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "Output": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "filePath": "RunQuarterlyReview.cs",
+      "uniqueId": "b5e1d7a3-2c4f-4f8e-a6b9-7d3c1e0f9a52",
+      "type": "process",
+      "input": {
+        "type": "object",
+        "properties": {
+          "queuePath": {
+            "type": "string",
+            "x-default-expression": "\"samples/account_risk/review_queue_demo.json\"",
+            "default": "samples/account_risk/review_queue_demo.json"
+          },
+          "responsesDir": {
+            "type": "string",
+            "x-default-expression": "\"samples/account_risk/responses\"",
+            "default": "samples/account_risk/responses"
+          },
+          "outputDir": {
+            "type": "string",
+            "x-default-expression": "\"output/account_risk\"",
+            "default": "output/account_risk"
+          },
+          "openWhenDone": {
+            "type": "boolean",
+            "x-default-expression": "false",
+            "default": false
+          },
+          "readScreens": {
+            "type": "boolean",
+            "x-default-expression": "false",
+            "default": false
+          },
+          "toQueue": {
+            "type": "boolean",
+            "x-default-expression": "false",
+            "default": false
+          }
+        },
+        "required": [
+          "queuePath",
+          "responsesDir",
+          "outputDir",
+          "openWhenDone",
+          "readScreens",
+          "toQueue"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "Output": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ]
+}

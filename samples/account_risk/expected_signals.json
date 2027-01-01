@@ -1,0 +1,121 @@
+{
+  "about": "Hand-worked answer key for the robot's reading of the mock screens: what it should read for each account on the client list. Written by hand from mock_systems.json, not by the robot.",
+  "asOf": "2026-11-20",
+  "countingRules": {
+    "contract_days_left": "Contract end date (CRM) minus the as-of date, in days. Negative means the contract has lapsed.",
+    "complaints_3m": "Arunika tickets with category Complaint opened on or after 2026-08-20 (3 months before the as-of date). Requests do not count.",
+    "open_complaints": "Arunika tickets with category Complaint and status Open, whatever their date.",
+    "complaints_resolved_3m": "Of the complaints counted in complaints_3m, those with status Resolved.",
+    "avg_days_to_resolve": "Average of (Resolved date minus Opened date) over those resolved complaints, in days, to one decimal. null when none was resolved."
+  },
+  "accounts": [
+    {
+      "account": "ENT-2041",
+      "contract_days_left": 51,
+      "complaints_3m": 3,
+      "open_complaints": 1,
+      "complaints_resolved_3m": 2,
+      "avg_days_to_resolve": 2.0,
+      "note": "Two requests mixed in with three complaints; they must not be counted."
+    },
+    {
+      "account": "ENT-2042",
+      "contract_days_left": 314,
+      "complaints_3m": 0,
+      "open_complaints": 0,
+      "complaints_resolved_3m": 0,
+      "avg_days_to_resolve": null,
+      "note": "Only a request."
+    },
+    {
+      "account": "ENT-2043",
+      "contract_days_left": 15,
+      "complaints_3m": 1,
+      "open_complaints": 0,
+      "complaints_resolved_3m": 1,
+      "avg_days_to_resolve": 17,
+      "note": "Contract ends in 15 days."
+    },
+    {
+      "account": "ENT-2044",
+      "contract_days_left": -19,
+      "complaints_3m": 2,
+      "open_complaints": 2,
+      "complaints_resolved_3m": 0,
+      "avg_days_to_resolve": null,
+      "note": "Contract lapsed 1 Nov; CRM shows Expired - month-to-month."
+    },
+    {
+      "account": "ENT-2045",
+      "contract_days_left": 146,
+      "complaints_3m": 3,
+      "open_complaints": 0,
+      "complaints_resolved_3m": 3,
+      "avg_days_to_resolve": 12,
+      "note": "One complaint opened exactly on 2026-08-20, which counts."
+    },
+    {
+      "account": "ENT-2046",
+      "contract_days_left": 465,
+      "complaints_3m": 0,
+      "open_complaints": 0,
+      "complaints_resolved_3m": 0,
+      "avg_days_to_resolve": null,
+      "note": "Three requests, one still open; none are complaints."
+    },
+    {
+      "account": "ENT-2047",
+      "contract_days_left": 86,
+      "complaints_3m": 0,
+      "open_complaints": 0,
+      "complaints_resolved_3m": 0,
+      "avg_days_to_resolve": null,
+      "note": "No tickets at all: the portal shows an empty result."
+    },
+    {
+      "account": "ENT-2048",
+      "contract_days_left": null,
+      "complaints_3m": 0,
+      "open_complaints": 0,
+      "complaints_resolved_3m": 0,
+      "avg_days_to_resolve": null,
+      "note": "Not in the CRM (renamed after a merger): the account goes to a person."
+    },
+    {
+      "account": "ENT-2049",
+      "contract_days_left": 222,
+      "complaints_3m": 3,
+      "open_complaints": 2,
+      "complaints_resolved_3m": 1,
+      "avg_days_to_resolve": 3.0,
+      "note": "Arunika Tickets answers 503 on the first search; the robot must retry."
+    },
+    {
+      "account": "ENT-2050",
+      "contract_days_left": 406,
+      "complaints_3m": 0,
+      "open_complaints": 0,
+      "complaints_resolved_3m": 0,
+      "avg_days_to_resolve": null,
+      "note": "Its one complaint was opened 2026-08-19, one day outside the window."
+    },
+    {
+      "account": "ENT-2051",
+      "contract_days_left": 72,
+      "complaints_3m": 2,
+      "open_complaints": 1,
+      "complaints_resolved_3m": 2,
+      "avg_days_to_resolve": 4.5,
+      "note": "An open complaint from June: counts as open, not as one of the past 3 months."
+    },
+    {
+      "account": "ENT-2052",
+      "contract_days_left": 268,
+      "complaints_3m": 0,
+      "open_complaints": 0,
+      "complaints_resolved_3m": 0,
+      "avg_days_to_resolve": null,
+      "note": "No tickets."
+    }
+  ]
+}
