@@ -88,7 +88,7 @@ The one-page report shows a top block (completes against target, margin of error
 
 ## 6. Account Risk Review robots
 
-The README's "Where it runs" section lists every workflow. Before running any of the desktop robots (`RunQuarterlyReview.cs` with `readScreens:=true`, `RunCrmWriteBack.cs`, `RunComplaintWatch.cs`):
+The "Where it runs" section of `TECHNICAL.md` lists every workflow. Before running any of the desktop robots (`RunQuarterlyReview.cs` with `readScreens:=true`, `RunCrmWriteBack.cs`, `RunComplaintWatch.cs`):
 
 1. Open a Chrome window in the profile that has the UiPath extension with "Allow access to file URLs". If Chrome shows "Who's using Chrome?", pick that profile first; the picker swallows the robot's tab.
 2. Close the Studio window (it holds files the CLI build needs).

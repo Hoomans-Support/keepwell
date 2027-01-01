@@ -1,5 +1,7 @@
 # For judges: start here
 
+> Written for the hackathon judges in November 2026. The video, the slides and the `output/` files it mentions were in the submission and are not in this repository.
+
 **Keepwell** is a UiPath robot for B2B account renewals. Every quarter, and whenever a new complaint changes the picture, it reads the contract and complaint screens, asks the account manager what no system records, scores each account against the commercial team's own playbook, and gives the business unit director a one-page brief and a booked call. After the call, GenAI drafts the follow-up plan from the director's notes, and nothing goes out until the director signs it.
 
 Entry: Chelsea Castro, individual. Theme: Human in the Lead.
@@ -10,9 +12,9 @@ Entry: Chelsea Castro, individual. Theme: Human in the Lead.
 |---|---|
 | `ChelseaCastro_Keepwell_Demo.mp4` (2:48) | The robot started from Orchestrator, running, and its results, with text narration |
 | `ChelseaCastro_Keepwell_PitchDeck.pptx` (18 slides) | Problem, today's process, Keepwell's process, how it's built, impact. Speaker notes on every slide; slides 14–18 are an appendix, starting with a one-slide judge's map (slide 15) |
-| `ChelseaCastro_Keepwell_SourceCode.zip` | This project. `README.md` covers tools, connections, how to run, sample input and output |
+| `ChelseaCastro_Keepwell_SourceCode.zip` | This project. `TECHNICAL.md` covers tools, connections, how to run, sample input and output |
 
-You don't need to run anything. The robot needs a UiPath tenant, Google connections and a desktop robot (README, "Where it runs").
+You don't need to run anything. The robot needs a UiPath tenant, Google connections and a desktop robot (TECHNICAL.md, "Where it runs").
 
 ## The video, minute by minute
 
@@ -53,10 +55,10 @@ Open these in a browser, straight from the ZIP. They are what the robot produced
 | Criterion | Where to look |
 |---|---|
 | Relevance, the problem | Deck slides 2–3; video 0:00 |
-| Automation logic | Deck slides 5–6; README "What the robot does" (19 steps); video 0:27–1:50 |
+| Automation logic | Deck slides 5–6; TECHNICAL.md "What the robot does" (19 steps); video 0:27–1:50 |
 | Working prototype | Video 0:27 onward; the output files above; 37 coded tests (`Test*.cs`), all passing |
 | Impact | Deck slides 4, 12 and 18. One run: 12 accounts read in 29.8 s, 7 calls briefed and booked. Money saved and clients kept are **not** claimed, because neither is measured (slide 17) |
-| Human in the Lead | Deck slide 8; README "Human in the Lead". People write the rules, answer the questions, run the call and sign the plan. GenAI only drafts, code checks the draft, and the director's submit is the approval |
+| Human in the Lead | Deck slide 8; TECHNICAL.md "Human in the Lead". People write the rules, answer the questions, run the call and sign the plan. GenAI only drafts, code checks the draft, and the director's submit is the approval |
 | Innovation | Deck slide 16: reads the screens people already use, asks what no system knows, tests the rules before they run, drafts with GenAI but signs with a person |
 
 ## Questions you might have
@@ -83,10 +85,10 @@ Before each run the robot scores 12 hand-worked test accounts with the playbook.
 The commercial team writes and owns the rules. The account manager answers a short questionnaire about the client. The director runs the call, writes the notes, edits the drafted plan and signs it. A person takes any account the robot can't read or score.
 
 **Can I run it?**
-It needs a UiPath tenant, Google connections and a robot on a Windows PC with Chrome; the README lists every step ("Where it runs") and `MANUAL.md` the tenant setup. You don't need to run it to judge it: the output files above are the real results.
+It needs a UiPath tenant, Google connections and a robot on a Windows PC with Chrome; `TECHNICAL.md` lists every step ("Where it runs") and `MANUAL.md` the tenant setup. You don't need to run it to judge it: the output files above are the real results.
 
 ## What's real and what's demo
 
 - **Real:** the published robot (package 1.0.16 on the tenant), Orchestrator jobs, the queue and triggers, UI Automation in Chrome, Gmail, Google Calendar, Docs and Drive through Integration Service, UiPath GenAI Activities, Action Center and Data Fabric. The run of record is Orchestrator job #759066490, 18 Nov 2026.
 - **Demo:** the telco Arunika and its two systems are local stand-in pages with synthetic data, and every person and figure is invented. All customers in this copy are fictional; the hackathon version and its demo video used two real listed companies for two healthy accounts, quoted only from their own annual reports. The director and the account manager are played by two test Google accounts.
-- **Limits** are listed plainly in the README ("Honest limits") and on deck slide 17.
+- **Limits** are listed plainly in `TECHNICAL.md` ("Honest limits") and on deck slide 17.
